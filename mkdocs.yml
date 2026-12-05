@@ -17,6 +17,7 @@ nav:
       - linux-filesystem.md
       - linux-commands.md
       - linux-cheatsheet.md
+      - systemd.md
       - linux-troubleshooting.md
       - text-processing.md
       - text-processing-cheatsheet.md

@@ -1,6 +1,6 @@
 # Linux: команды с подробным описанием
 
-Справочник по командам Linux. Основная теория (компоненты системы, процессы и сессии) — на странице [Linux (теория)](linux.md).
+Справочник по командам Linux. Как устроена система (процессы, сигналы, пользователи, права, ссылки, пакеты) — [Linux: основы](linux.md). Топ-20 — [шпаргалка](linux-cheatsheet.md).
 
 ## Навигация и работа с файлами
 
@@ -82,31 +82,10 @@ $ ln -s /usr/bin/python3 /usr/local/bin/python
 
 ## Текстовые редакторы
 
-### nano — простой редактор
-* `nano <file>` - открыть файл в редакторе
+* `nano <file>` — простой редактор: `Ctrl+O` — сохранить, `Ctrl+X` — выйти, `Ctrl+W` — поиск.
+* `vim <file>` — есть на любом сервере: `i` — редактировать, `Esc`, затем `:wq` — сохранить и выйти, `:q!` — выйти без сохранения.
 
-> Перед использованием удобно создать файл через `touch`.
-
-Горячие клавиши nano: `Ctrl+O` — сохранить, `Ctrl+X` — выйти, `Ctrl+W` — поиск, `Ctrl+K` — вырезать строку.
-
-### vim — мощный редактор
-* `vim <file>` - открыть файл (может создать новый сразу)
-
-> В отличие от `nano`, vim сразу создаёт файл, но имеет специфические режимы. Базовые команды нужно знать:
-
-| Команда | Действие |
-|---|---|
-| `i` | войти в режим вставки (вставить текст) |
-| `Esc` | выйти из режима вставки |
-| `:w` | сохранить (write) |
-| `:q` | выйти (quit) |
-| `:wq` (или `:x`) | сохранить и выйти |
-| `:q!` | выйти без сохранения |
-
-```
-$ vim nginx.conf
-# нажимаем i, редактируем, Esc, :wq
-```
+> Режимы vim, перемещение, поиск и замена, а также tmux — [tmux и vim](tmux-vim.md).
 
 ## Текстовая обработка
 
@@ -155,6 +134,8 @@ $ awk '{print $NF}' /var/log/access.log   # последнее поле
 ```
 
 > ⚠️ Без флага `-i` sed только печатает результат, **не меняя файл**. Хочешь применить — добавляй `-i`.
+
+> Регулярные выражения, sed, awk, xargs, jq и yq подробно — [Обработка текста](text-processing.md).
 
 ## Потоки, пайпы и редиректы
 
@@ -226,6 +207,9 @@ $ echo $?    # 0 если нашёл, 1 если нет
 > В `top`: `q` — выйти, `k` — убить процесс, `M` — сортировка по памяти, `P` — по CPU.
 
 ### kill / killall — завершение процессов
+
+> Какие бывают сигналы и почему сначала SIGTERM — [Linux: основы → Сигналы](linux.md).
+
 * `kill <PID>` - отправить сигнал (по умолчанию SIGTERM — корректное завершение)
 * `kill -9 <PID>` - принудительно убить (SIGKILL — не даёт процессу завершиться)
 * `kill -15 <PID>` - то же, что `kill` (SIGTERM)
@@ -348,6 +332,8 @@ $ chown appuser:appuser app.py
 
 > Расчёт прав: r=4, w=2, x=1, сумма даёт число (rwx=7, r-x=5, rw-=6). Типичная безопасная настройка: 644 для файлов, 755 для каталогов/скриптов.
 
+> umask, SUID/SGID/sticky, ACL и capabilities — [Linux: основы → Права доступа](linux.md).
+
 ### sudo — права администратора
 * `sudo <cmd>` - выполнить команду с правами root
 * `sudo -i` - войти в root-сессию
@@ -361,6 +347,9 @@ $ sudo -i   # стать root
 > С правами root будь осторожен — любая ошибка может сломать систему.
 
 ## Пользователи (кратко)
+
+> UID, системные пользователи, sudoers — [Linux: основы → Пользователи и группы](linux.md).
+
 * `whoami` - текущий пользователь
 * `id` - UID/GID и группы текущего пользователя
 * `useradd <name>` / `userdel <name>` - создать/удалить пользователя
@@ -417,21 +406,12 @@ $ ss -lntp
 
 ## jq — работа с JSON
 
-`jq` — утилита для парсинга и трансформации JSON (обязательна в DevOps/Docker).
-
-| Пример | Что делает |
-|---|---|
-| `curl -s <url> | jq .` | красиво распечатать JSON |
-| `curl -s <url> | jq '.items[].name'` | вытащить все имена из массива |
-| `echo '{"a":1}' | jq '.a'` | достать значение ключа |
-| `... | jq 'length'` | длина массива/объекта |
-| `... | jq '.status == "UP"'` | булева проверка/фильтр |
-
 ```
-$ curl -s http://localhost:8000/actuator/health | jq '.status'
-$ docker inspect cont --format '{{json .State.Health}}' | jq
-$ curl -s $URL | jq '.[] | select(.status=="failed")'
+$ curl -s http://localhost:8000/health | jq '.status'
+$ kubectl get pods -o json | jq -r '.items[].metadata.name'
 ```
+
+> Фильтры, `select`, `-r`, изменение JSON и yq для YAML — [Обработка текста](text-processing.md).
 
 ## Диски и архивы
 
@@ -482,30 +462,19 @@ $ tar -xzf backup.tar.gz -C /restore
 
 ## Сервисы (systemd)
 
-### systemctl
-* `systemctl <действие> <сервис>` - управление сервисами systemd
+| Команда | Что делает |
+|---|---|
+| `systemctl status nginx` | статус, PID, последние строки лога |
+| `systemctl start` / `stop` / `restart nginx` | запустить / остановить / перезапустить |
+| `systemctl reload nginx` | перечитать конфиг без остановки |
+| `systemctl enable --now nginx` | автозапуск при загрузке + запустить сейчас |
+| `systemctl --failed` | упавшие сервисы |
+| `systemctl daemon-reload` | перечитать юнит-файлы после правки |
+| `journalctl -u nginx -f` | логи сервиса в реальном времени |
+| `journalctl -u nginx --since "1 hour ago"` | логи за последний час |
+| `journalctl -p err -b` | ошибки с момента загрузки |
 
-| Команда | Описание | Пример |
-|-------|----------|---------|
-| `start` | Запустить сервис | `systemctl start nginx` |
-| `stop` | Остановить | `systemctl stop nginx` |
-| `restart` | Перезапустить | `systemctl restart nginx` |
-| `reload` | Перечитать конфиг без остановки | `systemctl reload nginx` |
-| `enable` | Автозапуск при старте системы | `systemctl enable nginx` |
-| `enable --now` | Автозапуск + сразу запустить | `systemctl enable --now nginx` |
-| `status` | Статус сервиса | `systemctl status nginx` |
-| `is-active` | Проверить, активен ли | `systemctl is-active nginx` |
-
-```
-$ systemctl list-units --type=service   # все сервисы
-$ journalctl -u nginx -f                # логи сервиса в реальном времени
-```
-
-### journalctl — логи systemd
-* `journalctl -u <service>` - логи конкретного сервиса
-* `journalctl -f` - следить за логами
-* `journalctl --since "1 hour ago"` - логи за последний час
-* `journalctl -p err` - только ошибки
+> Юнит-файлы, зависимости, `Restart=`, drop-in, таймеры, journald, лимиты ресурсов и диагностика «сервис не запускается» — [systemd](systemd.md).
 
 ## Планировщик cron
 
@@ -534,6 +503,8 @@ $ journalctl -u nginx -f                # логи сервиса в реаль�
 30 9 * * 1  /usr/local/bin/report.sh
 ```
 
+> Для серверных задач удобнее **systemd timers**: логи в journal, пропущенные запуски, нет наложений — [systemd → Таймеры](systemd.md).
+
 ## Пакетные менеджеры (кратко)
 
 Виды (зависит от дистрибутива):
@@ -551,23 +522,9 @@ $ apk add --no-cache curl   # это часто встречается в Docker
 
 ## Troubleshooting (поиск и устранение неисправностей)
 
-**Troubleshooting** — систематический процесс выявления, диагностики и решения проблем в ОС.
+Быстрый порядок: что не работает → `systemctl status` и `journalctl -u` → порты `ss -lntp` → доступность `curl -v` → место `df -h` / `df -i` → процессы и ресурсы `top`, `free -h`.
 
-Типичный порядок диагностики:
-1. Определи, что не работает (сервис, сеть, диск?).
-2. Посмотри статус и логи: `systemctl status <svc>`, `journalctl -u <svc> -f`.
-3. Проверь порты: `ss -lntp`.
-4. Проверь доступность: `ping`, `curl -v`.
-5. Проверь место на диске: `df -h`, `du -sh *`.
-6. Проверь процессы: `ps aux | grep <name>`, `top`.
-
-```
-$ systemctl status nginx
-$ journalctl -u nginx -f
-$ ss -lntp | grep 80
-$ curl -v http://localhost/
-$ df -h
-```
+> Подробный разбор «сервер тормозит» (CPU, load average, память, OOM, диски, сеть, лимиты) — [Linux: диагностика](linux-troubleshooting.md). Разборы реальных поломок — [Типовые инциденты](incidents-practice.md).
 
 ## Шпаргалка по основным командам (сводно)
 
@@ -583,7 +540,6 @@ $ df -h
 | `ip, ss, ping, curl, ssh, scp, rsync` | сеть |
 | `systemctl, journalctl` | сервисы и логи |
 | `nano, vim` | текстовые редакторы |
-| `chmod, chown, sudo` | права и доступ |
 | `>  >>  |  &&  ||  ;  $?` | редиректы, пайпы, цепочки |
 | `echo, export, env` | переменные окружения и вывод |
 | `jq` | парсинг JSON |
