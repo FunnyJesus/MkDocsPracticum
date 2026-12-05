@@ -352,6 +352,8 @@ export no_proxy=localhost,127.0.0.1,.svc,.cluster.local,10.0.0.0/8
 
 > В корпоративной сети частая причина «curl из пода не работает» — `https_proxy` задан, а `no_proxy` не включает внутренние адреса кластера.
 
+Прокси для остальных инструментов (apt, Docker, Kubernetes, git, pip) и корпоративный CA — [Прокси: настройка и инструменты](proxy.md).
+
 ## Docker, Kubernetes, облака
 
 ```bash
