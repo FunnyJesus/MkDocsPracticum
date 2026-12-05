@@ -1,0 +1,6163 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+        <link rel="canonical" href="https://FunnyJesus.github.io/MkDocsPracticum/systemd/">
+      
+      
+        <link rel="prev" href="../linux-cheatsheet/">
+      
+      
+        <link rel="next" href="../linux-troubleshooting/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>systemd: сервисы, таймеры, журнал - MkDocsPracticum</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    <body dir="ltr">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#systemd" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href=".." title="MkDocsPracticum" class="md-header__button md-logo" aria-label="MkDocsPracticum" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            MkDocsPracticum
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              systemd: сервисы, таймеры, журнал
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="MkDocsPracticum" class="md-nav__button md-logo" aria-label="MkDocsPracticum" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    MkDocsPracticum
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Главная
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../devops/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Что такое DevOps
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Собеседование
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Собеседование
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../interview-mantra/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Мантра: вопросы на каждый день
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../interview/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Вопросы к собеседованию DevOps
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Git
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Git
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../git/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Git
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../git-commands/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Git: команды с подробным описанием
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../git-cheatsheet/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Git: шпаргалка топ-20 команд
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Linux & Command
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Linux & Command
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../linux/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Linux: основы
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../linux-filesystem/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Linux: структура каталогов и куда что класть
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../linux-commands/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Linux: команды с подробным описанием
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../linux-cheatsheet/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Linux: шпаргалка топ-20 команд
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    systemd: сервисы, таймеры, журнал
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    systemd: сервисы, таймеры, журнал
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#systemd-init" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Чем systemd лучше старого init
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Юниты
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Юниты">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Где лежат юниты
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#systemctl" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        systemctl
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="systemctl">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#systemctl-status" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Читаем systemctl status
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#-" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Юнит-файл сервиса
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Юнит-файл сервиса">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Минимальный
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Полный, с разбором
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Порядок и зависимости — это разное
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#networktarget-network-onlinetarget" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        network.target и network-online.target
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#type-systemd" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Type= — как systemd понимает, что сервис запустился
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#restart" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Restart=
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#execstart-shell" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ExecStart — не shell
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Шаблоны: несколько экземпляров одного сервиса
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#oneshot" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        oneshot: задача при загрузке
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#drop-in" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Drop-in: изменить чужой сервис
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cron" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Таймеры вместо cron
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Таймеры вместо cron">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Расписание
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#cron_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        cron или таймер
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#targets" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Targets и загрузка
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#journald-journalctl" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        journald и journalctl
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="journald и journalctl">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_8" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Приоритеты
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_9" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Место и хранение
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_10" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Писать в журнал из скриптов
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cgroups" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ресурсы: cgroups
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_11" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Изоляция и защита сервиса
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_12" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Пользовательские сервисы
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#systemd-analyze" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        systemd-analyze
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#systemd_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Другие компоненты systemd
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_13" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Диагностика: сервис не запускается
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_14" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Частые ошибки
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#best-practices" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Best Practices
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../linux-troubleshooting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Linux: диагностика и производительность
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../text-processing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Обработка текста: grep, regex, sed, awk, jq, yq
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../text-processing-cheatsheet/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Обработка текста: шпаргалка
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ssh/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SSH глубже: config, бастион, туннели, agent
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../tmux-vim/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    tmux и vim: минимум для работы на серверах
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CI
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    CI
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ci/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CI
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ci-cheatsheet/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CI: шпаргалка топ-20 конструкций
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CD (Continuous Delivery)
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    CD (Continuous Delivery)
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cd/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Continuous Delivery / Deployment (теория)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cd-strategies/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CD: стратегии деплоя (подробно)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cd-cheatsheet/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CD: шпаргалка топ-20
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" >
+        
+          
+          <label class="md-nav__link" for="__nav_8" id="__nav_8_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bash Script
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Bash Script
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../bash-scripts/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bash scripts
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../bash-first-scripts/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bash: первые полезные скрипты
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../bash-cheatsheet/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bash: шпаргалка топ-20 конструкций
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9" >
+        
+          
+          <label class="md-nav__link" for="__nav_9" id="__nav_9_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Python Script
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_9">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Python Script
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../python-scripts/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Python scripts
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../python-cheatsheet/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Python: шпаргалка топ-20 конструкций
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_10" >
+        
+          
+          <label class="md-nav__link" for="__nav_10" id="__nav_10_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Makefile
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_10_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_10">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Makefile
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../makefile/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Makefile
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../makefile-cheatsheet/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Makefile: шпаргалка
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_11" >
+        
+          
+          <label class="md-nav__link" for="__nav_11" id="__nav_11_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    IaC
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_11_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_11">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    IaC
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../iac/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    IaС
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../iac-commands/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    IaC: команды Terraform с подробным описанием
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../iac-cheatsheet/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    IaC: шпаргалка топ-20 команд Terraform
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../terraform-advanced/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Terraform: продвинутый уровень
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_12" >
+        
+          
+          <label class="md-nav__link" for="__nav_12" id="__nav_12_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ansible
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_12_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_12">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Ansible
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ansible/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ansible (теория)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ansible-commands/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ansible: команды с подробным описанием
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ansible-cheatsheet/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ansible: шпаргалка топ-20 конструкций
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_13" >
+        
+          
+          <label class="md-nav__link" for="__nav_13" id="__nav_13_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Docker
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_13_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_13">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Docker
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../docker/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Docker
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../docker-commands/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Docker: команды с подробным описанием
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../docker-cheatsheet/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Docker: шпаргалка топ-20 команд
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../registry/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Container Registry
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_14" >
+        
+          
+          <label class="md-nav__link" for="__nav_14" id="__nav_14_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Docker Compose
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_14_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_14">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Docker Compose
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../docker-compose/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Docker Compose
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../compose-networks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Сети в Docker Compose
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../compose-networks-cheatsheet/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Шпаргалка: сети в Docker Compose
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../load-balancing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Балансировка нагрузки (Load Balancing)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_15" >
+        
+          
+          <label class="md-nav__link" for="__nav_15" id="__nav_15_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Kubernetes
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_15_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_15">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Kubernetes
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../k8s/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Kubernetes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../k8s-commands/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Kubernetes: команды с подробным описанием
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../k8s-cheatsheet/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Kubernetes: шпаргалка топ-20 команд
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../k9s/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    k9s — быстрая навигация по кластеру
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../k8s-loadbalancer/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    LoadBalancer в Kubernetes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../gateway-api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Gateway API — замена Ingress (и ingress-nginx)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../kustomize/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Kustomize
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_16" >
+        
+          
+          <label class="md-nav__link" for="__nav_16" id="__nav_16_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Helm
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_16_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_16">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Helm
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../helm/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Helm
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../helm-podinfo/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Helm: production-ready чарт (podinfo)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../helm-cheatsheet/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Helm: шпаргалка команд
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../k8s-yaml-map/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Карта: где какой параметр в манифесте и в Helm
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../helm-practice/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Практикум: Helm на k8s-platform-lab
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_17" >
+        
+          
+          <label class="md-nav__link" for="__nav_17" id="__nav_17_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GitOps (Argo CD)
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_17_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_17">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    GitOps (Argo CD)
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../gitops/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GitOps и Argo CD
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../argocd-cheatsheet/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Argo CD: шпаргалка
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_18" >
+        
+          
+          <label class="md-nav__link" for="__nav_18" id="__nav_18_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Nginx
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_18_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_18">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Nginx
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../nginx/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Nginx
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../nginx-cheatsheet/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Nginx: шпаргалка
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_19" >
+        
+          
+          <label class="md-nav__link" for="__nav_19" id="__nav_19_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Сети
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_19_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_19">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Сети
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../networking/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Сети
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../networking-cheatsheet/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Сети: шпаргалка топ-20 команд
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../curl/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    curl: главные флаги и приёмы
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../proxy/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Прокси: настройка и инструменты
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_20" >
+        
+          
+          <label class="md-nav__link" for="__nav_20" id="__nav_20_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Базы данных и очереди
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_20_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_20">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Базы данных и очереди
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../databases/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Базы данных для DevOps (PostgreSQL)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../postgres-cheatsheet/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    PostgreSQL: шпаргалка
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../message-queues/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Очереди сообщений: Kafka и RabbitMQ
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_21" >
+        
+          
+          <label class="md-nav__link" for="__nav_21" id="__nav_21_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Мониторинг и логи
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_21_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_21">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Мониторинг и логи
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../monitoring/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Мониторинг и логирование
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../prometheus/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Prometheus и Alertmanager: настройка
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../grafana/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Grafana: настройка и provisioning
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../vector/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Vector: сбор и обработка логов
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../tracing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Трейсинг и OpenTelemetry
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../monitoring-cheatsheet/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Мониторинг: шпаргалка
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_22" >
+        
+          
+          <label class="md-nav__link" for="__nav_22" id="__nav_22_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SRE и надёжность
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_22_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_22">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    SRE и надёжность
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sre/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SRE: инциденты, on-call, postmortem, error budget
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../backup-dr/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Бэкапы и Disaster Recovery
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../incidents-practice/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Практика: 10 типовых инцидентов
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_23" >
+        
+          
+          <label class="md-nav__link" for="__nav_23" id="__nav_23_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Облака
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_23_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_23">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Облака
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cloud/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Облака
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cloud-init/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    cloud-init: первичная настройка виртуальных машин
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../openstack/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    OpenStack: работа через UI (Horizon) и CLI
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../openstack-cheatsheet/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    OpenStack: шпаргалка
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_24" >
+        
+          
+          <label class="md-nav__link" for="__nav_24" id="__nav_24_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Безопасность
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_24_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_24">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Безопасность
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../security/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Безопасность (DevSecOps)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../secrets/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Секреты: Vault, External Secrets, Sealed Secrets, SOPS
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_25" >
+        
+          
+          <label class="md-nav__link" for="__nav_25" id="__nav_25_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Практика
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_25_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_25">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Практика
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../start-checklist/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Памятка: от нуля до работающего сервиса
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../study-plan/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    План: 12 недель до уверенного джуна
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../project-e2e/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Сквозной проект: от кода до мониторинга
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../practice-tasks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Практические задания
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_26" >
+        
+          
+          <label class="md-nav__link" for="__nav_26" id="__nav_26_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Диплом: Momo Store
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_26_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_26">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Диплом: Momo Store
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../diploma-momo-store/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Дипломный проект: Momo Store
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../diploma-terraform/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Диплом: Terraform и облако
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../diploma-k8s/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Диплом: образы, Helm и кластер
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../diploma-cicd/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Диплом: CI/CD в GitLab
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../diploma-monitoring/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Диплом: мониторинг
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../diploma-troubleshooting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Диплом: журнал проблем
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../diploma-defense/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Диплом: вопросы для защиты
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#systemd-init" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Чем systemd лучше старого init
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Юниты
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Юниты">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Где лежат юниты
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#systemctl" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        systemctl
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="systemctl">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#systemctl-status" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Читаем systemctl status
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#-" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Юнит-файл сервиса
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Юнит-файл сервиса">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Минимальный
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Полный, с разбором
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Порядок и зависимости — это разное
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#networktarget-network-onlinetarget" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        network.target и network-online.target
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#type-systemd" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Type= — как systemd понимает, что сервис запустился
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#restart" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Restart=
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#execstart-shell" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ExecStart — не shell
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Шаблоны: несколько экземпляров одного сервиса
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#oneshot" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        oneshot: задача при загрузке
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#drop-in" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Drop-in: изменить чужой сервис
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cron" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Таймеры вместо cron
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Таймеры вместо cron">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Расписание
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#cron_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        cron или таймер
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#targets" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Targets и загрузка
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#journald-journalctl" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        journald и journalctl
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="journald и journalctl">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_8" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Приоритеты
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_9" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Место и хранение
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_10" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Писать в журнал из скриптов
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cgroups" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ресурсы: cgroups
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_11" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Изоляция и защита сервиса
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_12" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Пользовательские сервисы
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#systemd-analyze" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        systemd-analyze
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#systemd_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Другие компоненты systemd
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_13" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Диагностика: сервис не запускается
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_14" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Частые ошибки
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#best-practices" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Best Practices
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="systemd">systemd: сервисы, таймеры, журнал</h1>
+<blockquote>
+<p>Основы Linux и процесс загрузки — <a href="../linux/">Linux: основы</a>. Где разместить свой сервис и полный юнит с защитой — <a href="../linux-filesystem/">Linux: каталоги</a>. Диагностика сервера — <a href="../linux-troubleshooting/">Linux: диагностика</a>. Прокси для сервисов — <a href="../proxy/">Прокси</a>.</p>
+</blockquote>
+<p><strong>systemd</strong> — система инициализации и управления сервисами почти во всех современных дистрибутивах (Ubuntu, Debian, RHEL/Rocky/Alma, Fedora, Arch). Это процесс с <strong>PID 1</strong>: ядро запускает его первым, а он поднимает всё остальное и следит за этим до выключения.</p>
+<p>Для DevOps systemd — это:</p>
+<ul>
+<li>запуск своих приложений как сервисов с автоперезапуском;</li>
+<li><code>docker</code>, <code>containerd</code>, <code>kubelet</code>, <code>nginx</code>, <code>postgresql</code> — всё это systemd-сервисы, их нужно уметь чинить;</li>
+<li>журнал (<code>journalctl</code>) — первое место, где искать ошибку;</li>
+<li>таймеры вместо cron;</li>
+<li>ограничения ресурсов и изоляция сервисов через cgroups.</li>
+</ul>
+<h2 id="systemd-init">Чем systemd лучше старого init</h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>SysV init (старый)</th>
+<th>systemd</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Описание сервиса</td>
+<td>shell-скрипт в <code>/etc/init.d/</code> на сотни строк</td>
+<td>декларативный юнит-файл на 10–20 строк</td>
+</tr>
+<tr>
+<td>Запуск при загрузке</td>
+<td>последовательно, по номерам</td>
+<td><strong>параллельно</strong>, по зависимостям</td>
+</tr>
+<tr>
+<td>Перезапуск при падении</td>
+<td>нет, нужен отдельный супервизор</td>
+<td><code>Restart=on-failure</code></td>
+</tr>
+<tr>
+<td>Логи</td>
+<td>каждый пишет куда хочет</td>
+<td>единый журнал <code>journald</code> с метаданными</td>
+</tr>
+<tr>
+<td>Учёт процессов</td>
+<td>PID-файлы, процессы теряются</td>
+<td>каждый сервис в своей <strong>cgroup</strong> — systemd видит все его процессы</td>
+</tr>
+<tr>
+<td>Ограничение ресурсов</td>
+<td>вручную</td>
+<td><code>MemoryMax=</code>, <code>CPUQuota=</code> в юните</td>
+</tr>
+</tbody>
+</table>
+<h2 id="_1">Юниты</h2>
+<p>Всё, чем управляет systemd, — <strong>юниты</strong> (units). Тип юнита — по расширению файла:</p>
+<table>
+<thead>
+<tr>
+<th>Тип</th>
+<th>Что описывает</th>
+<th>Пример</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>.service</code></td>
+<td>процесс/демон</td>
+<td><code>nginx.service</code>, <code>docker.service</code></td>
+</tr>
+<tr>
+<td><code>.timer</code></td>
+<td>запуск по расписанию (замена cron)</td>
+<td><code>logrotate.timer</code>, <code>certbot.timer</code></td>
+</tr>
+<tr>
+<td><code>.target</code></td>
+<td>группа юнитов, «точка» загрузки (аналог runlevel)</td>
+<td><code>multi-user.target</code>, <code>network-online.target</code></td>
+</tr>
+<tr>
+<td><code>.socket</code></td>
+<td>слушать сокет и запускать сервис при первом подключении</td>
+<td><code>docker.socket</code>, <code>ssh.socket</code></td>
+</tr>
+<tr>
+<td><code>.mount</code>, <code>.automount</code></td>
+<td>точки монтирования (генерируются из <code>/etc/fstab</code>)</td>
+<td><code>var-lib-docker.mount</code></td>
+</tr>
+<tr>
+<td><code>.path</code></td>
+<td>запуск сервиса при изменении файла/каталога</td>
+<td></td>
+</tr>
+<tr>
+<td><code>.slice</code>, <code>.scope</code></td>
+<td>группы процессов для ограничения ресурсов (cgroups)</td>
+<td><code>system.slice</code>, <code>user.slice</code></td>
+</tr>
+<tr>
+<td><code>.device</code></td>
+<td>устройства (генерируются из udev)</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>Имя юнита можно писать без <code>.service</code>: <code>systemctl status nginx</code> = <code>systemctl status nginx.service</code>.</p>
+<h3 id="_2">Где лежат юниты</h3>
+<table>
+<thead>
+<tr>
+<th>Каталог</th>
+<th>Кто пишет</th>
+<th>Приоритет</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/etc/systemd/system/</code></td>
+<td><strong>администратор</strong> — свои юниты и переопределения</td>
+<td><strong>высший</strong></td>
+</tr>
+<tr>
+<td><code>/run/systemd/system/</code></td>
+<td>создаются во время работы, исчезают при перезагрузке</td>
+<td>средний</td>
+</tr>
+<tr>
+<td><code>/usr/lib/systemd/system/</code> (на Debian/Ubuntu ещё <code>/lib/systemd/system/</code>)</td>
+<td><strong>пакеты</strong></td>
+<td>низший</td>
+</tr>
+<tr>
+<td><code>~/.config/systemd/user/</code></td>
+<td>пользовательские сервисы (<code>systemctl --user</code>)</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>Не правь файлы в <code>/usr/lib/systemd/system/</code></strong> — обновление пакета их перезапишет. Свои юниты — в <code>/etc/systemd/system/</code>, изменения чужих — через drop-in (ниже).</p>
+</blockquote>
+<div class="highlight"><pre><span></span><code>systemctl<span class="w"> </span>cat<span class="w"> </span>nginx<span class="w">                  </span><span class="c1"># итоговый юнит + все drop-in, с путями к файлам</span>
+systemctl<span class="w"> </span>show<span class="w"> </span>nginx<span class="w"> </span>-p<span class="w"> </span>FragmentPath<span class="w"> </span>-p<span class="w"> </span>DropInPaths
+systemctl<span class="w"> </span>list-unit-files<span class="w"> </span>--type<span class="o">=</span>service
+</code></pre></div>
+<h2 id="systemctl">systemctl</h2>
+<table>
+<thead>
+<tr>
+<th>Команда</th>
+<th>Что делает</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>start</code> / <code>stop</code></td>
+<td>запустить / остановить сейчас</td>
+</tr>
+<tr>
+<td><code>restart</code></td>
+<td>остановить и запустить (обрыв соединений)</td>
+</tr>
+<tr>
+<td><code>reload</code></td>
+<td>перечитать конфиг <strong>без остановки</strong> (если сервис умеет, <code>ExecReload=</code>)</td>
+</tr>
+<tr>
+<td><code>reload-or-restart</code></td>
+<td>reload, если поддерживается, иначе restart</td>
+</tr>
+<tr>
+<td><code>enable</code> / <code>disable</code></td>
+<td>включить / выключить <strong>автозапуск при загрузке</strong> (не запускает сейчас!)</td>
+</tr>
+<tr>
+<td><code>enable --now</code></td>
+<td>автозапуск + запустить сейчас</td>
+</tr>
+<tr>
+<td><code>status</code></td>
+<td>состояние, PID, память, последние строки лога</td>
+</tr>
+<tr>
+<td><code>is-active</code> / <code>is-enabled</code> / <code>is-failed</code></td>
+<td>короткая проверка для скриптов (код выхода 0/не 0)</td>
+</tr>
+<tr>
+<td><code>mask</code> / <code>unmask</code></td>
+<td><strong>запретить</strong> запуск совсем (даже вручную и как зависимость)</td>
+</tr>
+<tr>
+<td><code>daemon-reload</code></td>
+<td>перечитать юнит-файлы после изменений</td>
+</tr>
+<tr>
+<td><code>edit &lt;unit&gt;</code></td>
+<td>создать drop-in в редакторе (сам сделает daemon-reload)</td>
+</tr>
+<tr>
+<td><code>cat &lt;unit&gt;</code></td>
+<td>показать итоговый юнит со всеми drop-in</td>
+</tr>
+<tr>
+<td><code>show &lt;unit&gt; -p Prop</code></td>
+<td>значение свойства (<code>MainPID</code>, <code>Environment</code>, <code>ActiveState</code>, <code>NRestarts</code>)</td>
+</tr>
+<tr>
+<td><code>list-units --failed</code> (= <code>--failed</code>)</td>
+<td>упавшие юниты</td>
+</tr>
+<tr>
+<td><code>list-units --type=service --state=running</code></td>
+<td>работающие сервисы</td>
+</tr>
+<tr>
+<td><code>list-dependencies &lt;unit&gt;</code></td>
+<td>дерево зависимостей</td>
+</tr>
+<tr>
+<td><code>kill -s HUP &lt;unit&gt;</code></td>
+<td>отправить сигнал процессам сервиса</td>
+</tr>
+<tr>
+<td><code>reset-failed</code></td>
+<td>сбросить состояние <code>failed</code> и счётчик перезапусков</td>
+</tr>
+</tbody>
+</table>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>systemctl<span class="w"> </span><span class="nb">enable</span><span class="w"> </span>--now<span class="w"> </span>nginx
+systemctl<span class="w"> </span>is-active<span class="w"> </span>--quiet<span class="w"> </span>nginx<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nb">echo</span><span class="w"> </span>running
+systemctl<span class="w"> </span>show<span class="w"> </span>nginx<span class="w"> </span>-p<span class="w"> </span>MainPID<span class="w"> </span>-p<span class="w"> </span>ActiveState<span class="w"> </span>-p<span class="w"> </span>SubState<span class="w"> </span>-p<span class="w"> </span>NRestarts
+systemctl<span class="w"> </span>--failed
+</code></pre></div>
+<blockquote>
+<p><strong><code>enable</code> ≠ <code>start</code>.</strong> <code>enable</code> только создаёт симлинк для автозапуска при следующей загрузке. Сервис после <code>enable</code> <strong>не работает</strong>, пока его не запустить (<code>start</code> или <code>enable --now</code>). И наоборот: <code>start</code> без <code>enable</code> — после перезагрузки сервис не поднимется.</p>
+</blockquote>
+<h3 id="systemctl-status">Читаем systemctl status</h3>
+<div class="highlight"><pre><span></span><code>● myapp.service - My App
+     Loaded: loaded (/etc/systemd/system/myapp.service; enabled; preset: enabled)
+    Drop-In: /etc/systemd/system/myapp.service.d
+             └─override.conf
+     Active: active (running) since Fri 2026-12-05 10:12:01 MSK; 2h 3min ago
+   Main PID: 1234 (python3)
+      Tasks: 5 (limit: 4613)
+     Memory: 48.2M (max: 512.0M available: 463.8M)
+        CPU: 12.345s
+     CGroup: /system.slice/myapp.service
+             └─1234 /opt/myapp/venv/bin/python3 /opt/myapp/app.py
+
+Dec 05 10:12:01 web1 systemd[1]: Started myapp.service - My App.
+Dec 05 10:12:02 web1 python3[1234]: INFO listening on 0.0.0.0:8000
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Строка</th>
+<th>Что смотреть</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Loaded:</code></td>
+<td>откуда юнит, <strong>enabled/disabled</strong> (автозапуск), <code>masked</code>, <code>not-found</code></td>
+</tr>
+<tr>
+<td><code>Drop-In:</code></td>
+<td>какие переопределения применены</td>
+</tr>
+<tr>
+<td><code>Active:</code></td>
+<td><strong><code>active (running)</code></strong> — работает; <code>inactive (dead)</code> — остановлен; <strong><code>failed</code></strong> — упал; <code>activating (auto-restart)</code> — падает и перезапускается</td>
+</tr>
+<tr>
+<td><code>Main PID:</code></td>
+<td>главный процесс; при ошибке тут код выхода (<code>code=exited, status=1/FAILURE</code>)</td>
+</tr>
+<tr>
+<td><code>Memory: ... (max: ...)</code></td>
+<td>потребление и лимит из <code>MemoryMax=</code></td>
+</tr>
+<tr>
+<td><code>CGroup:</code></td>
+<td><strong>все</strong> процессы сервиса</td>
+</tr>
+<tr>
+<td>последние строки</td>
+<td>хвост журнала — часто там уже видна причина</td>
+</tr>
+</tbody>
+</table>
+<h2 id="-">Юнит-файл сервиса</h2>
+<h3 id="_3">Минимальный</h3>
+<div class="highlight"><pre><span></span><code><span class="c1"># /etc/systemd/system/myapp.service</span>
+<span class="k">[Unit]</span>
+<span class="na">Description</span><span class="o">=</span><span class="s">My App</span>
+<span class="na">After</span><span class="o">=</span><span class="s">network-online.target</span>
+<span class="na">Wants</span><span class="o">=</span><span class="s">network-online.target</span>
+
+<span class="k">[Service]</span>
+<span class="na">User</span><span class="o">=</span><span class="s">myapp</span>
+<span class="na">ExecStart</span><span class="o">=</span><span class="s">/opt/myapp/venv/bin/python3 /opt/myapp/app.py</span>
+<span class="na">Restart</span><span class="o">=</span><span class="s">on-failure</span>
+
+<span class="k">[Install]</span>
+<span class="na">WantedBy</span><span class="o">=</span><span class="s">multi-user.target</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>systemctl<span class="w"> </span>daemon-reload<span class="w">                </span><span class="c1"># после создания или правки юнита</span>
+sudo<span class="w"> </span>systemctl<span class="w"> </span><span class="nb">enable</span><span class="w"> </span>--now<span class="w"> </span>myapp
+systemctl<span class="w"> </span>status<span class="w"> </span>myapp
+journalctl<span class="w"> </span>-u<span class="w"> </span>myapp<span class="w"> </span>-f
+</code></pre></div>
+<h3 id="_4">Полный, с разбором</h3>
+<div class="highlight"><pre><span></span><code><span class="k">[Unit]</span>
+<span class="na">Description</span><span class="o">=</span><span class="s">My App API</span>
+<span class="na">Documentation</span><span class="o">=</span><span class="s">https://git.example.com/team/myapp</span>
+<span class="na">After</span><span class="o">=</span><span class="s">network-online.target postgresql.service</span><span class="w">   </span><span class="c1"># запускать ПОСЛЕ (порядок)</span>
+<span class="na">Wants</span><span class="o">=</span><span class="s">network-online.target</span><span class="w">                      </span><span class="c1"># желательно, чтобы сеть была поднята (мягкая зависимость)</span>
+<span class="na">Requires</span><span class="o">=</span><span class="s">postgresql.service</span><span class="w">                      </span><span class="c1"># без БД не стартовать; упала БД — остановится и myapp</span>
+<span class="na">StartLimitIntervalSec</span><span class="o">=</span><span class="s">60</span><span class="w">                         </span><span class="c1"># не больше 5 перезапусков за 60 секунд,</span>
+<span class="na">StartLimitBurst</span><span class="o">=</span><span class="s">5</span><span class="w">                                </span><span class="c1">#   иначе — failed (start-limit-hit)</span>
+
+<span class="k">[Service]</span>
+<span class="na">Type</span><span class="o">=</span><span class="s">exec</span><span class="w">                                        </span><span class="c1"># как systemd понимает, что сервис запустился (ниже)</span>
+<span class="na">User</span><span class="o">=</span><span class="s">myapp</span>
+<span class="na">Group</span><span class="o">=</span><span class="s">myapp</span>
+<span class="na">WorkingDirectory</span><span class="o">=</span><span class="s">/opt/myapp/current</span>
+<span class="na">Environment</span><span class="o">=</span><span class="s">PYTHONUNBUFFERED=1</span><span class="w">                   </span><span class="c1"># иначе логи Python копятся в буфере и не видны в journal</span>
+<span class="na">EnvironmentFile</span><span class="o">=</span><span class="s">/etc/myapp/myapp.env</span><span class="w">             </span><span class="c1"># KEY=value построчно; "-" перед путём — файл необязателен</span>
+<span class="na">ExecStartPre</span><span class="o">=</span><span class="s">/opt/myapp/current/bin/check-config /etc/myapp/config.yaml</span>
+<span class="na">ExecStart</span><span class="o">=</span><span class="s">/opt/myapp/current/bin/myapp --config /etc/myapp/config.yaml</span>
+<span class="na">ExecReload</span><span class="o">=</span><span class="s">/bin/kill -HUP $MAINPID</span><span class="w">               </span><span class="c1"># как сделать reload</span>
+<span class="na">Restart</span><span class="o">=</span><span class="s">on-failure</span>
+<span class="na">RestartSec</span><span class="o">=</span><span class="s">5</span><span class="w">                                     </span><span class="c1"># пауза перед перезапуском</span>
+<span class="na">TimeoutStartSec</span><span class="o">=</span><span class="s">60</span>
+<span class="na">TimeoutStopSec</span><span class="o">=</span><span class="s">30</span><span class="w">                                </span><span class="c1"># после SIGTERM ждать 30 с, потом SIGKILL</span>
+<span class="na">KillSignal</span><span class="o">=</span><span class="s">SIGTERM</span>
+<span class="na">LimitNOFILE</span><span class="o">=</span><span class="s">65535</span><span class="w">                                </span><span class="c1"># лимит открытых файлов (вместо ulimit)</span>
+
+<span class="k">[Install]</span>
+<span class="na">WantedBy</span><span class="o">=</span><span class="s">multi-user.target</span><span class="w">                       </span><span class="c1"># enable = «запускать при обычной загрузке»</span>
+</code></pre></div>
+<p>Расширенный вариант с каталогами <code>StateDirectory=</code>, <code>LogsDirectory=</code> и <code>ProtectSystem=strict</code> — в <a href="../linux-filesystem/">Linux: каталоги</a>, раздел «Пример: правильный деплой своего сервиса».</p>
+<h3 id="_5">Порядок и зависимости — это разное</h3>
+<p>Самая частая путаница: <strong><code>After=</code> задаёт только порядок, а <code>Requires=</code>/<code>Wants=</code> — только зависимость.</strong> Обычно нужны оба.</p>
+<table>
+<thead>
+<tr>
+<th>Директива</th>
+<th>Что делает</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Wants=B</code></td>
+<td>при запуске A запустить и B; если B упал — A <strong>продолжит</strong> работу (мягкая зависимость)</td>
+</tr>
+<tr>
+<td><code>Requires=B</code></td>
+<td>при запуске A запустить B; если B не запустился или <strong>остановлен</strong> — остановить и A</td>
+</tr>
+<tr>
+<td><code>BindsTo=B</code></td>
+<td>как <code>Requires</code>, но A остановится, даже если B просто исчез (устройство, mount)</td>
+</tr>
+<tr>
+<td><code>PartOf=B</code></td>
+<td><code>restart</code>/<code>stop</code> B распространяется на A (группа связанных сервисов)</td>
+</tr>
+<tr>
+<td><code>After=B</code></td>
+<td>если оба запускаются, A стартует <strong>после</strong> того, как B запустился</td>
+</tr>
+<tr>
+<td><code>Before=B</code></td>
+<td>наоборот</td>
+</tr>
+<tr>
+<td><code>Conflicts=B</code></td>
+<td>A и B не могут работать одновременно</td>
+</tr>
+</tbody>
+</table>
+<div class="highlight"><pre><span></span><code><span class="na">Requires</span><span class="o">=</span><span class="s">postgresql.service</span><span class="w">     </span><span class="c1"># без After= оба запустятся ПАРАЛЛЕЛЬНО — app может стартовать раньше БД</span>
+<span class="na">After</span><span class="o">=</span><span class="s">postgresql.service</span><span class="w">        </span><span class="c1"># вот теперь — по порядку</span>
+</code></pre></div>
+<h3 id="networktarget-network-onlinetarget">network.target и network-online.target</h3>
+<ul>
+<li><code>network.target</code> — сетевой стек <strong>начал</strong> настраиваться. Адреса ещё может не быть.</li>
+<li><code>network-online.target</code> — сеть <strong>настроена</strong> (есть адрес, маршрут).</li>
+</ul>
+<p>Если приложение при старте подключается к базе, API или DNS — нужно:</p>
+<div class="highlight"><pre><span></span><code><span class="na">After</span><span class="o">=</span><span class="s">network-online.target</span>
+<span class="na">Wants</span><span class="o">=</span><span class="s">network-online.target</span>
+</code></pre></div>
+<p>Иначе после перезагрузки сервера сервис падает с <code>Name or service not known</code>/<code>Network is unreachable</code>, а после ручного <code>restart</code> — работает.</p>
+<h3 id="type-systemd">Type= — как systemd понимает, что сервис запустился</h3>
+<table>
+<thead>
+<tr>
+<th>Type</th>
+<th>Когда «запущен»</th>
+<th>Для чего</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>simple</code> (по умолчанию)</td>
+<td>сразу после <code>fork()</code></td>
+<td>процесс работает на переднем плане</td>
+</tr>
+<tr>
+<td><code>exec</code></td>
+<td>после успешного <code>exec()</code> бинарника</td>
+<td>то же, но опечатка в пути к бинарнику сразу даст ошибку <code>start</code> — <strong>рекомендуется для своих сервисов</strong></td>
+</tr>
+<tr>
+<td><code>notify</code></td>
+<td>процесс сам сообщит <code>READY=1</code> через <code>sd_notify</code></td>
+<td>nginx (в новых версиях), PostgreSQL, сервисы, которые умеют уведомлять</td>
+</tr>
+<tr>
+<td><code>forking</code></td>
+<td>родительский процесс завершился, остался демон</td>
+<td>старые демоны, которые сами уходят в фон; нужен <code>PIDFile=</code></td>
+</tr>
+<tr>
+<td><code>oneshot</code></td>
+<td>процесс <strong>завершился</strong> успешно</td>
+<td>скрипты: миграции, настройка при загрузке, задачи таймеров</td>
+</tr>
+<tr>
+<td><code>idle</code></td>
+<td>как <code>simple</code>, но после остальных задач загрузки</td>
+<td>редко</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>Свой сервис <strong>не должен сам уходить в фон</strong> (daemonize, <code>&amp;</code>, <code>nohup</code>). Пусть работает на переднем плане и пишет в stdout — systemd сам сделает его демоном, соберёт логи и перезапустит.</p>
+</blockquote>
+<h3 id="restart">Restart=</h3>
+<table>
+<thead>
+<tr>
+<th>Значение</th>
+<th>Перезапускать, когда процесс</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>no</code> (по умолчанию)</td>
+<td>никогда</td>
+</tr>
+<tr>
+<td><code>on-failure</code></td>
+<td>завершился с ненулевым кодом, убит сигналом, таймаут, watchdog — <strong>основной выбор</strong></td>
+</tr>
+<tr>
+<td><code>on-abnormal</code></td>
+<td>убит сигналом, таймаут (но не при обычном ненулевом коде)</td>
+</tr>
+<tr>
+<td><code>always</code></td>
+<td>завершился как угодно, даже с кодом 0</td>
+</tr>
+</tbody>
+</table>
+<p>Защита от бесконечного цикла перезапусков: если сервис падает чаще, чем <code>StartLimitBurst</code> раз за <code>StartLimitIntervalSec</code> (по умолчанию 5 раз за 10 секунд), systemd прекращает попытки — статус <code>failed</code> с причиной <strong><code>start-limit-hit</code></strong>. После исправления:</p>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>systemctl<span class="w"> </span>reset-failed<span class="w"> </span>myapp
+sudo<span class="w"> </span>systemctl<span class="w"> </span>start<span class="w"> </span>myapp
+</code></pre></div>
+<h3 id="execstart-shell">ExecStart — не shell</h3>
+<p><code>ExecStart=</code> выполняется <strong>без shell</strong>: не работают <code>|</code>, <code>&gt;</code>, <code>&amp;&amp;</code>, <code>*</code>, <code>~</code>, а переменные — только в виде <code>$VAR</code>/<code>${VAR}</code> из <code>Environment</code>.</p>
+<div class="highlight"><pre><span></span><code><span class="na">ExecStart</span><span class="o">=</span><span class="s">/usr/bin/myapp --port 8000</span><span class="w">                         </span><span class="c1"># путь — абсолютный</span>
+<span class="na">ExecStart</span><span class="o">=</span><span class="s">/bin/sh -c 'exec /usr/bin/myapp &gt;&gt; /var/log/x 2&gt;&amp;1'</span><span class="w"> </span><span class="c1"># если shell действительно нужен</span>
+<span class="na">ExecStartPre</span><span class="o">=</span><span class="s">-/usr/bin/rm -f /run/myapp/old.sock</span><span class="w">             </span><span class="c1"># "-" — ошибку игнорировать</span>
+</code></pre></div>
+<p>Полезные подстановки: <code>$MAINPID</code> (PID главного процесса), <code>%i</code> (параметр шаблона), <code>%n</code> (имя юнита), <code>%h</code> (домашний каталог пользователя).</p>
+<h3 id="_6">Шаблоны: несколько экземпляров одного сервиса</h3>
+<div class="highlight"><pre><span></span><code><span class="c1"># /etc/systemd/system/worker@.service</span>
+<span class="k">[Unit]</span>
+<span class="na">Description</span><span class="o">=</span><span class="s">Worker %i</span>
+
+<span class="k">[Service]</span>
+<span class="na">User</span><span class="o">=</span><span class="s">myapp</span>
+<span class="na">ExecStart</span><span class="o">=</span><span class="s">/opt/myapp/current/bin/worker --queue %i</span>
+<span class="na">Restart</span><span class="o">=</span><span class="s">on-failure</span>
+
+<span class="k">[Install]</span>
+<span class="na">WantedBy</span><span class="o">=</span><span class="s">multi-user.target</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>systemctl<span class="w"> </span><span class="nb">enable</span><span class="w"> </span>--now<span class="w"> </span>worker@emails<span class="w"> </span>worker@reports
+systemctl<span class="w"> </span>status<span class="w"> </span><span class="s1">'worker@*'</span>
+</code></pre></div>
+<h3 id="oneshot">oneshot: задача при загрузке</h3>
+<div class="highlight"><pre><span></span><code><span class="c1"># /etc/systemd/system/sysctl-tuning.service</span>
+<span class="k">[Unit]</span>
+<span class="na">Description</span><span class="o">=</span><span class="s">Apply custom kernel tuning</span>
+<span class="na">After</span><span class="o">=</span><span class="s">local-fs.target</span>
+
+<span class="k">[Service]</span>
+<span class="na">Type</span><span class="o">=</span><span class="s">oneshot</span>
+<span class="na">ExecStart</span><span class="o">=</span><span class="s">/usr/local/sbin/tune-kernel.sh</span>
+<span class="na">RemainAfterExit</span><span class="o">=</span><span class="s">yes</span><span class="w">          </span><span class="c1"># после завершения считать сервис active (иначе будет inactive)</span>
+
+<span class="k">[Install]</span>
+<span class="na">WantedBy</span><span class="o">=</span><span class="s">multi-user.target</span>
+</code></pre></div>
+<h2 id="drop-in">Drop-in: изменить чужой сервис</h2>
+<p>Нужно поменять юнит из пакета (nginx, docker, kubelet) — <strong>не копируй и не правь файл</strong>, а создай drop-in, который переопределит только нужные строки:</p>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>systemctl<span class="w"> </span>edit<span class="w"> </span>nginx
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><span class="c1"># /etc/systemd/system/nginx.service.d/override.conf</span>
+<span class="k">[Service]</span>
+<span class="na">LimitNOFILE</span><span class="o">=</span><span class="s">65535</span>
+<span class="na">Restart</span><span class="o">=</span><span class="s">on-failure</span>
+<span class="na">RestartSec</span><span class="o">=</span><span class="s">3</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code>systemctl<span class="w"> </span>cat<span class="w"> </span>nginx<span class="w">            </span><span class="c1"># видно и оригинал, и override.conf</span>
+sudo<span class="w"> </span>systemctl<span class="w"> </span>restart<span class="w"> </span>nginx
+sudo<span class="w"> </span>systemctl<span class="w"> </span>revert<span class="w"> </span>nginx<span class="w">    </span><span class="c1"># удалить все drop-in и вернуть как было</span>
+</code></pre></div>
+<p><strong>Ловушка со списками.</strong> <code>ExecStart=</code>, <code>Environment=</code> и некоторые другие директивы <strong>накапливаются</strong>. Чтобы заменить <code>ExecStart</code>, его нужно сначала очистить пустым значением:</p>
+<div class="highlight"><pre><span></span><code><span class="k">[Service]</span>
+<span class="na">ExecStart</span><span class="o">=</span>
+<span class="na">ExecStart</span><span class="o">=</span><span class="s">/usr/sbin/nginx -g 'daemon on</span><span class="c1">; master_process on; worker_rlimit_nofile 65535;'</span>
+</code></pre></div>
+<p>Без пустой строки получится два <code>ExecStart</code> и ошибка <code>Service has more than one ExecStart= setting</code>.</p>
+<p><code>systemctl edit --full nginx</code> копирует <strong>весь</strong> юнит в <code>/etc/systemd/system/</code> — тогда обновления пакета для него перестанут применяться. Обычно лучше drop-in.</p>
+<h2 id="cron">Таймеры вместо cron</h2>
+<p>Таймер — пара юнитов: <strong><code>.service</code></strong> (что делать, обычно <code>Type=oneshot</code>) и <strong><code>.timer</code></strong> (когда). Имена совпадают.</p>
+<div class="highlight"><pre><span></span><code><span class="c1"># /etc/systemd/system/db-backup.service</span>
+<span class="k">[Unit]</span>
+<span class="na">Description</span><span class="o">=</span><span class="s">PostgreSQL backup</span>
+
+<span class="k">[Service]</span>
+<span class="na">Type</span><span class="o">=</span><span class="s">oneshot</span>
+<span class="na">User</span><span class="o">=</span><span class="s">backup</span>
+<span class="na">ExecStart</span><span class="o">=</span><span class="s">/usr/local/bin/pg-backup.sh</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><span class="c1"># /etc/systemd/system/db-backup.timer</span>
+<span class="k">[Unit]</span>
+<span class="na">Description</span><span class="o">=</span><span class="s">Daily PostgreSQL backup</span>
+
+<span class="k">[Timer]</span>
+<span class="na">OnCalendar</span><span class="o">=</span><span class="s">*-*-* 03:00:00</span><span class="w">      </span><span class="c1"># каждый день в 03:00</span>
+<span class="na">RandomizedDelaySec</span><span class="o">=</span><span class="s">15min</span><span class="w">       </span><span class="c1"># случайная задержка — чтобы 100 серверов не били по хранилищу одновременно</span>
+<span class="na">Persistent</span><span class="o">=</span><span class="s">true</span><span class="w">                </span><span class="c1"># если сервер был выключен в 03:00 — выполнить сразу после включения</span>
+
+<span class="k">[Install]</span>
+<span class="na">WantedBy</span><span class="o">=</span><span class="s">timers.target</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>systemctl<span class="w"> </span>daemon-reload
+sudo<span class="w"> </span>systemctl<span class="w"> </span><span class="nb">enable</span><span class="w"> </span>--now<span class="w"> </span>db-backup.timer<span class="w">     </span><span class="c1"># включается ТАЙМЕР, не сервис</span>
+systemctl<span class="w"> </span>list-timers<span class="w">                           </span><span class="c1"># когда следующий и предыдущий запуск</span>
+sudo<span class="w"> </span>systemctl<span class="w"> </span>start<span class="w"> </span>db-backup.service<span class="w">          </span><span class="c1"># выполнить прямо сейчас (проверка)</span>
+journalctl<span class="w"> </span>-u<span class="w"> </span>db-backup.service<span class="w">                 </span><span class="c1"># результат прошлых запусков</span>
+</code></pre></div>
+<h3 id="_7">Расписание</h3>
+<table>
+<thead>
+<tr>
+<th>Запись</th>
+<th>Когда</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>OnCalendar=hourly</code> / <code>daily</code> / <code>weekly</code> / <code>monthly</code></td>
+<td>в начале часа / в 00:00 / в понедельник 00:00 / 1-го числа</td>
+</tr>
+<tr>
+<td><code>OnCalendar=*-*-* 03:00:00</code></td>
+<td>каждый день в 03:00</td>
+</tr>
+<tr>
+<td><code>OnCalendar=Mon..Fri 09:30</code></td>
+<td>по будням в 09:30</td>
+</tr>
+<tr>
+<td><code>OnCalendar=*:0/15</code></td>
+<td>каждые 15 минут</td>
+</tr>
+<tr>
+<td><code>OnCalendar=*-*-01 04:00</code></td>
+<td>1-го числа каждого месяца в 04:00</td>
+</tr>
+<tr>
+<td><code>OnBootSec=5min</code></td>
+<td>через 5 минут после загрузки</td>
+</tr>
+<tr>
+<td><code>OnUnitActiveSec=1h</code></td>
+<td>через час после предыдущего запуска (вместе с <code>OnBootSec</code>)</td>
+</tr>
+</tbody>
+</table>
+<div class="highlight"><pre><span></span><code>systemd-analyze<span class="w"> </span>calendar<span class="w"> </span><span class="s1">'Mon..Fri 09:30'</span><span class="w">         </span><span class="c1"># проверить выражение: покажет следующее срабатывание</span>
+systemd-analyze<span class="w"> </span>calendar<span class="w"> </span>--iterations<span class="o">=</span><span class="m">3</span><span class="w"> </span><span class="s1">'*:0/15'</span>
+</code></pre></div>
+<h3 id="cron_1">cron или таймер</h3>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>cron</th>
+<th>systemd timer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Логи</td>
+<td>надо самому перенаправлять, иначе письмо на почту</td>
+<td>автоматически в journal (<code>journalctl -u name</code>)</td>
+</tr>
+<tr>
+<td>Пропущенный запуск (сервер был выключен)</td>
+<td>теряется</td>
+<td><code>Persistent=true</code> — выполнится после включения</td>
+</tr>
+<tr>
+<td>Параллельные запуски</td>
+<td>могут наложиться друг на друга</td>
+<td>не запустится, пока предыдущий не закончился</td>
+</tr>
+<tr>
+<td>Окружение, лимиты, пользователь</td>
+<td>минимальное окружение cron</td>
+<td>всё из юнита: <code>User=</code>, <code>Environment=</code>, <code>MemoryMax=</code>, защита</td>
+</tr>
+<tr>
+<td>Ручной запуск «как по расписанию»</td>
+<td>нет</td>
+<td><code>systemctl start name.service</code></td>
+</tr>
+<tr>
+<td>Простота</td>
+<td>одна строка</td>
+<td>два файла</td>
+</tr>
+</tbody>
+</table>
+<p>Разовая задача без файлов:</p>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>systemd-run<span class="w"> </span>--on-calendar<span class="o">=</span><span class="s1">'*-*-* 23:00'</span><span class="w"> </span>--unit<span class="o">=</span>one-off-cleanup<span class="w"> </span>/usr/local/bin/cleanup.sh
+sudo<span class="w"> </span>systemd-run<span class="w"> </span>--on-active<span class="o">=</span>30m<span class="w"> </span>/usr/bin/systemctl<span class="w"> </span>restart<span class="w"> </span>myapp<span class="w">     </span><span class="c1"># через 30 минут</span>
+</code></pre></div>
+<h2 id="targets">Targets и загрузка</h2>
+<p><strong>Target</strong> — группа юнитов, «состояние системы». Аналог runlevel из старого init.</p>
+<table>
+<thead>
+<tr>
+<th>Target</th>
+<th>Что значит</th>
+<th>Старый runlevel</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>poweroff.target</code></td>
+<td>выключение</td>
+<td>0</td>
+</tr>
+<tr>
+<td><code>rescue.target</code></td>
+<td>однопользовательский режим, базовые сервисы</td>
+<td>1</td>
+</tr>
+<tr>
+<td><code>multi-user.target</code></td>
+<td>обычный сервер без графики</td>
+<td>3</td>
+</tr>
+<tr>
+<td><code>graphical.target</code></td>
+<td>с графическим интерфейсом</td>
+<td>5</td>
+</tr>
+<tr>
+<td><code>reboot.target</code></td>
+<td>перезагрузка</td>
+<td>6</td>
+</tr>
+<tr>
+<td><code>emergency.target</code></td>
+<td>минимум: только корень в read-only, shell</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>network-online.target</code></td>
+<td>сеть настроена</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>timers.target</code></td>
+<td>все включённые таймеры</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<div class="highlight"><pre><span></span><code>systemctl<span class="w"> </span>get-default<span class="w">                        </span><span class="c1"># во что грузится система</span>
+sudo<span class="w"> </span>systemctl<span class="w"> </span>set-default<span class="w"> </span>multi-user.target
+sudo<span class="w"> </span>systemctl<span class="w"> </span>isolate<span class="w"> </span>rescue.target<span class="w">         </span><span class="c1"># перейти в режим сейчас (осторожно по SSH — оборвёт сеть)</span>
+</code></pre></div>
+<p><code>WantedBy=multi-user.target</code> в <code>[Install]</code> значит: «<code>enable</code> — добавить этот сервис в состав <code>multi-user.target</code>», то есть запускать при обычной загрузке.</p>
+<h2 id="journald-journalctl">journald и journalctl</h2>
+<p>Всё, что сервис пишет в stdout/stderr, systemd собирает в <strong>журнал</strong> вместе с метаданными (юнит, PID, пользователь, приоритет, время).</p>
+<table>
+<thead>
+<tr>
+<th>Команда</th>
+<th>Что показывает</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>journalctl -u nginx</code></td>
+<td>логи юнита</td>
+</tr>
+<tr>
+<td><code>journalctl -u nginx -f</code></td>
+<td>в реальном времени</td>
+</tr>
+<tr>
+<td><code>journalctl -u nginx -n 100 --no-pager</code></td>
+<td>последние 100 строк (для скриптов и копирования)</td>
+</tr>
+<tr>
+<td><code>journalctl -u nginx -e</code></td>
+<td>открыть сразу в конце</td>
+</tr>
+<tr>
+<td><code>journalctl -u nginx --since "10 min ago"</code></td>
+<td>за последние 10 минут</td>
+</tr>
+<tr>
+<td><code>journalctl --since "2026-12-05 10:00" --until "2026-12-05 11:00"</code></td>
+<td>за интервал</td>
+</tr>
+<tr>
+<td><code>journalctl -b</code> / <code>-b -1</code></td>
+<td>с текущей загрузки / с <strong>предыдущей</strong> (почему упал сервер)</td>
+</tr>
+<tr>
+<td><code>journalctl --list-boots</code></td>
+<td>список загрузок</td>
+</tr>
+<tr>
+<td><code>journalctl -p err -b</code></td>
+<td>только ошибки и серьёзнее с момента загрузки</td>
+</tr>
+<tr>
+<td><code>journalctl -k</code></td>
+<td>сообщения ядра (как <code>dmesg</code>): OOM killer, диски, сеть</td>
+</tr>
+<tr>
+<td><code>journalctl -u nginx -u php-fpm</code></td>
+<td>несколько юнитов сразу</td>
+</tr>
+<tr>
+<td><code>journalctl _PID=1234</code> / <code>_UID=1001</code> / <code>_COMM=sshd</code></td>
+<td>по полям</td>
+</tr>
+<tr>
+<td><code>journalctl -t myscript</code></td>
+<td>по идентификатору (<code>logger -t myscript ...</code>)</td>
+</tr>
+<tr>
+<td><code>journalctl -g 'timeout|refused'</code></td>
+<td>поиск по regex (<code>--grep</code>)</td>
+</tr>
+<tr>
+<td><code>journalctl -u nginx -o json-pretty</code></td>
+<td>все поля записи</td>
+</tr>
+<tr>
+<td><code>journalctl -u nginx -o cat</code></td>
+<td>только текст сообщений, без даты и хоста</td>
+</tr>
+<tr>
+<td><code>journalctl -x</code></td>
+<td>с пояснениями к сообщениям systemd</td>
+</tr>
+<tr>
+<td><code>journalctl --user -u myjob</code></td>
+<td>пользовательские сервисы</td>
+</tr>
+</tbody>
+</table>
+<h3 id="_8">Приоритеты</h3>
+<table>
+<thead>
+<tr>
+<th>Номер</th>
+<th>Имя</th>
+<th><code>-p</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>emerg</td>
+<td></td>
+</tr>
+<tr>
+<td>1</td>
+<td>alert</td>
+<td></td>
+</tr>
+<tr>
+<td>2</td>
+<td>crit</td>
+<td></td>
+</tr>
+<tr>
+<td>3</td>
+<td><strong>err</strong></td>
+<td><code>-p err</code> → 0–3</td>
+</tr>
+<tr>
+<td>4</td>
+<td>warning</td>
+<td><code>-p warning</code> → 0–4</td>
+</tr>
+<tr>
+<td>5</td>
+<td>notice</td>
+<td></td>
+</tr>
+<tr>
+<td>6</td>
+<td>info</td>
+<td></td>
+</tr>
+<tr>
+<td>7</td>
+<td>debug</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h3 id="_9">Место и хранение</h3>
+<div class="highlight"><pre><span></span><code>journalctl<span class="w"> </span>--disk-usage<span class="w">                      </span><span class="c1"># сколько занимает журнал</span>
+sudo<span class="w"> </span>journalctl<span class="w"> </span>--vacuum-size<span class="o">=</span>500M<span class="w">           </span><span class="c1"># оставить не больше 500 МБ</span>
+sudo<span class="w"> </span>journalctl<span class="w"> </span>--vacuum-time<span class="o">=</span>14d<span class="w">            </span><span class="c1"># удалить старше 14 дней</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><span class="c1"># /etc/systemd/journald.conf.d/size.conf</span>
+<span class="k">[Journal]</span>
+<span class="na">Storage</span><span class="o">=</span><span class="s">persistent</span><span class="w">        </span><span class="c1"># хранить на диске (/var/log/journal), а не только в памяти (/run/log/journal)</span>
+<span class="na">SystemMaxUse</span><span class="o">=</span><span class="s">1G</span><span class="w">           </span><span class="c1"># не больше 1 ГБ</span>
+<span class="na">MaxRetentionSec</span><span class="o">=</span><span class="s">30day</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>systemctl<span class="w"> </span>restart<span class="w"> </span>systemd-journald
+</code></pre></div>
+<blockquote>
+<p>Если <code>journalctl -b -1</code> пишет <code>Specifier '-1' out of range</code> — журнал хранится только в памяти и пропадает при перезагрузке. Включи <code>Storage=persistent</code> (или создай каталог <code>/var/log/journal</code>).</p>
+</blockquote>
+<h3 id="_10">Писать в журнал из скриптов</h3>
+<div class="highlight"><pre><span></span><code>logger<span class="w"> </span>-t<span class="w"> </span>backup<span class="w"> </span><span class="s2">"backup finished: 2.1G"</span><span class="w">        </span><span class="c1"># syslog-совместимо, попадёт в журнал</span>
+<span class="nb">echo</span><span class="w"> </span><span class="s2">"hello"</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>systemd-cat<span class="w"> </span>-t<span class="w"> </span>myscript<span class="w"> </span>-p<span class="w"> </span>warning
+journalctl<span class="w"> </span>-t<span class="w"> </span>backup<span class="w"> </span>-n<span class="w"> </span><span class="m">5</span>
+</code></pre></div>
+<h2 id="cgroups">Ресурсы: cgroups</h2>
+<p>Каждый сервис живёт в своей cgroup, поэтому лимиты задаются прямо в юните:</p>
+<div class="highlight"><pre><span></span><code><span class="k">[Service]</span>
+<span class="na">MemoryHigh</span><span class="o">=</span><span class="s">400M</span><span class="w">        </span><span class="c1"># «мягкий» лимит: выше — ядро начинает активно отбирать память</span>
+<span class="na">MemoryMax</span><span class="o">=</span><span class="s">512M</span><span class="w">         </span><span class="c1"># жёсткий: выше — OOM killer внутри cgroup сервиса</span>
+<span class="na">CPUQuota</span><span class="o">=</span><span class="s">150%</span><span class="w">          </span><span class="c1"># не больше 1.5 ядра</span>
+<span class="na">CPUWeight</span><span class="o">=</span><span class="s">50</span><span class="w">           </span><span class="c1"># приоритет CPU относительно других (по умолчанию 100)</span>
+<span class="na">TasksMax</span><span class="o">=</span><span class="s">256</span><span class="w">           </span><span class="c1"># максимум процессов/потоков (защита от fork-бомбы)</span>
+<span class="na">IOWeight</span><span class="o">=</span><span class="s">50</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>systemctl<span class="w"> </span>set-property<span class="w"> </span>myapp<span class="w"> </span><span class="nv">MemoryMax</span><span class="o">=</span>1G<span class="w">     </span><span class="c1"># поменять на лету (и сохранить в drop-in)</span>
+systemd-cgtop<span class="w">                                      </span><span class="c1"># top по cgroups: кто ест CPU/память</span>
+systemd-cgls<span class="w">                                       </span><span class="c1"># дерево cgroups и процессов</span>
+</code></pre></div>
+<p>Если сервис убит по лимиту памяти, в <code>systemctl status</code> будет <code>Failed with result 'oom-kill'</code>.</p>
+<blockquote>
+<p><strong>Kubernetes и cgroups.</strong> kubelet и containerd должны использовать один <strong>cgroup-драйвер</strong> — на системах с systemd это <code>systemd</code> (<code>SystemdCgroup = true</code> в <code>/etc/containerd/config.toml</code>, <code>cgroupDriver: systemd</code> в конфиге kubelet). Несовпадение — частая причина нестабильных нод.</p>
+</blockquote>
+<h2 id="_11">Изоляция и защита сервиса</h2>
+<div class="highlight"><pre><span></span><code><span class="k">[Service]</span>
+<span class="na">NoNewPrivileges</span><span class="o">=</span><span class="s">yes</span><span class="w">             </span><span class="c1"># нельзя повысить права (setuid, sudo)</span>
+<span class="na">ProtectSystem</span><span class="o">=</span><span class="s">strict</span><span class="w">            </span><span class="c1"># вся ФС только для чтения...</span>
+<span class="na">ReadWritePaths</span><span class="o">=</span><span class="s">/var/lib/myapp</span><span class="w">   </span><span class="c1"># ...кроме перечисленных</span>
+<span class="na">ProtectHome</span><span class="o">=</span><span class="s">yes</span><span class="w">                 </span><span class="c1"># /home, /root недоступны</span>
+<span class="na">PrivateTmp</span><span class="o">=</span><span class="s">yes</span><span class="w">                  </span><span class="c1"># свой /tmp</span>
+<span class="na">PrivateDevices</span><span class="o">=</span><span class="s">yes</span><span class="w">              </span><span class="c1"># нет доступа к устройствам</span>
+<span class="na">ProtectKernelTunables</span><span class="o">=</span><span class="s">yes</span>
+<span class="na">ProtectControlGroups</span><span class="o">=</span><span class="s">yes</span>
+<span class="na">RestrictAddressFamilies</span><span class="o">=</span><span class="s">AF_INET AF_INET6 AF_UNIX</span>
+<span class="na">CapabilityBoundingSet</span><span class="o">=</span><span class="s">CAP_NET_BIND_SERVICE</span>
+<span class="na">AmbientCapabilities</span><span class="o">=</span><span class="s">CAP_NET_BIND_SERVICE</span><span class="w">   </span><span class="c1"># слушать порт 80/443 без root</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code>systemd-analyze<span class="w"> </span>security<span class="w"> </span>myapp<span class="w">      </span><span class="c1"># оценка «незащищённости» от 0 до 10 и что можно включить</span>
+</code></pre></div>
+<p><code>DynamicUser=yes</code> — systemd сам создаёт временного пользователя на время работы сервиса: не нужно <code>useradd</code>.</p>
+<h2 id="_12">Пользовательские сервисы</h2>
+<p>Сервис от своего пользователя, без root:</p>
+<div class="highlight"><pre><span></span><code>mkdir<span class="w"> </span>-p<span class="w"> </span>~/.config/systemd/user
+<span class="c1"># ~/.config/systemd/user/devserver.service — тот же формат, WantedBy=default.target</span>
+systemctl<span class="w"> </span>--user<span class="w"> </span>daemon-reload
+systemctl<span class="w"> </span>--user<span class="w"> </span><span class="nb">enable</span><span class="w"> </span>--now<span class="w"> </span>devserver
+journalctl<span class="w"> </span>--user<span class="w"> </span>-u<span class="w"> </span>devserver<span class="w"> </span>-f
+
+sudo<span class="w"> </span>loginctl<span class="w"> </span>enable-linger<span class="w"> </span><span class="nv">$USER</span><span class="w">    </span><span class="c1"># иначе пользовательские сервисы останавливаются при выходе из SSH</span>
+</code></pre></div>
+<h2 id="systemd-analyze">systemd-analyze</h2>
+<table>
+<thead>
+<tr>
+<th>Команда</th>
+<th>Что делает</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>systemd-analyze</code></td>
+<td>сколько заняла загрузка</td>
+</tr>
+<tr>
+<td><code>systemd-analyze blame</code></td>
+<td>какие юниты грузились дольше всего</td>
+</tr>
+<tr>
+<td><code>systemd-analyze critical-chain</code></td>
+<td>цепочка, которая задержала загрузку</td>
+</tr>
+<tr>
+<td><code>systemd-analyze plot &gt; boot.svg</code></td>
+<td>диаграмма загрузки</td>
+</tr>
+<tr>
+<td><code>systemd-analyze verify /etc/systemd/system/myapp.service</code></td>
+<td><strong>проверить юнит на ошибки</strong> до запуска</td>
+</tr>
+<tr>
+<td><code>systemd-analyze calendar '...'</code></td>
+<td>проверить выражение <code>OnCalendar</code></td>
+</tr>
+<tr>
+<td><code>systemd-analyze security &lt;unit&gt;</code></td>
+<td>оценка защищённости</td>
+</tr>
+<tr>
+<td><code>systemd-analyze cat-config systemd/journald.conf</code></td>
+<td>итоговый конфиг со всеми drop-in</td>
+</tr>
+</tbody>
+</table>
+<h2 id="systemd_1">Другие компоненты systemd</h2>
+<table>
+<thead>
+<tr>
+<th>Утилита</th>
+<th>Для чего</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>hostnamectl</code></td>
+<td>имя хоста: <code>hostnamectl set-hostname web1</code></td>
+</tr>
+<tr>
+<td><code>timedatectl</code></td>
+<td>время, часовой пояс, NTP: <code>timedatectl set-timezone Europe/Moscow</code></td>
+</tr>
+<tr>
+<td><code>localectl</code></td>
+<td>локаль и раскладка</td>
+</tr>
+<tr>
+<td><code>resolvectl</code></td>
+<td>DNS через <code>systemd-resolved</code>: <code>resolvectl status</code>, <code>resolvectl query example.com</code></td>
+</tr>
+<tr>
+<td><code>networkctl</code></td>
+<td>сеть через <code>systemd-networkd</code></td>
+</tr>
+<tr>
+<td><code>loginctl</code></td>
+<td>сессии пользователей</td>
+</tr>
+<tr>
+<td><code>systemd-tmpfiles</code></td>
+<td>создание и очистка временных файлов и каталогов (<code>/etc/tmpfiles.d/</code>)</td>
+</tr>
+<tr>
+<td><code>systemd-run</code></td>
+<td>запустить команду как временный юнит: <code>systemd-run --scope -p MemoryMax=1G ./heavy.sh</code></td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>DNS и systemd-resolved.</strong> На Ubuntu в <code>/etc/resolv.conf</code> стоит <code>nameserver 127.0.0.53</code> — это локальный stub-резолвер systemd. Настоящие DNS-серверы смотри в <code>resolvectl status</code>. Контейнеры и CoreDNS не могут обращаться к <code>127.0.0.53</code> хоста — поэтому kubelet и Docker используют <code>/run/systemd/resolve/resolv.conf</code>.</p>
+</blockquote>
+<h2 id="_13">Диагностика: сервис не запускается</h2>
+<div class="highlight"><pre><span></span><code>systemctl<span class="w"> </span>status<span class="w"> </span>myapp<span class="w">                       </span><span class="c1"># 1. статус и код выхода</span>
+journalctl<span class="w"> </span>-u<span class="w"> </span>myapp<span class="w"> </span>-n<span class="w"> </span><span class="m">50</span><span class="w"> </span>--no-pager<span class="w">         </span><span class="c1"># 2. что писал сервис</span>
+journalctl<span class="w"> </span>-xeu<span class="w"> </span>myapp<span class="w">                        </span><span class="c1"># 3. с пояснениями systemd</span>
+systemctl<span class="w"> </span>cat<span class="w"> </span>myapp<span class="w">                          </span><span class="c1"># 4. какой юнит реально применяется</span>
+systemd-analyze<span class="w"> </span>verify<span class="w"> </span>/etc/systemd/system/myapp.service<span class="w">    </span><span class="c1"># 5. ошибки в юните</span>
+sudo<span class="w"> </span>-u<span class="w"> </span>myapp<span class="w"> </span>/opt/myapp/current/bin/myapp<span class="w"> </span>--config<span class="w"> </span>/etc/myapp/config.yaml<span class="w">   </span><span class="c1"># 6. запустить руками от того же пользователя</span>
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Что в status / journal</th>
+<th>Причина</th>
+<th>Решение</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>status=203/EXEC</code></td>
+<td>бинарник не найден, нет прав на выполнение, у скрипта нет shebang</td>
+<td>абсолютный путь, <code>chmod +x</code>, <code>#!/bin/bash</code> в первой строке</td>
+</tr>
+<tr>
+<td><code>status=217/USER</code></td>
+<td>пользователя из <code>User=</code> не существует</td>
+<td><code>useradd --system ...</code> или <code>DynamicUser=yes</code></td>
+</tr>
+<tr>
+<td><code>status=200/CHDIR</code></td>
+<td>нет <code>WorkingDirectory</code></td>
+<td>создать каталог / поправить путь</td>
+</tr>
+<tr>
+<td><code>status=226/NAMESPACE</code></td>
+<td>каталог из <code>ReadWritePaths=</code> не существует (при <code>ProtectSystem</code>)</td>
+<td>создать каталог или <code>StateDirectory=</code></td>
+</tr>
+<tr>
+<td><code>code=exited, status=1/FAILURE</code></td>
+<td>ошибка самого приложения</td>
+<td>смотреть его логи в <code>journalctl -u</code></td>
+</tr>
+<tr>
+<td><code>Failed with result 'oom-kill'</code></td>
+<td>превышен <code>MemoryMax=</code></td>
+<td>поднять лимит или искать утечку</td>
+</tr>
+<tr>
+<td><code>start-limit-hit</code> / <code>Start request repeated too quickly</code></td>
+<td>слишком частые падения</td>
+<td>исправить причину, <code>systemctl reset-failed</code></td>
+</tr>
+<tr>
+<td><code>Unit myapp.service not found</code></td>
+<td>опечатка в имени или юнит не в <code>/etc/systemd/system</code></td>
+<td><code>systemctl list-unit-files | grep myapp</code>, <code>daemon-reload</code></td>
+</tr>
+<tr>
+<td><code>Unit myapp.service is masked</code></td>
+<td>сервис запрещён</td>
+<td><code>systemctl unmask</code></td>
+</tr>
+<tr>
+<td><code>Warning: The unit file ... changed on disk</code></td>
+<td>правили юнит без <code>daemon-reload</code></td>
+<td><code>systemctl daemon-reload</code></td>
+</tr>
+<tr>
+<td><code>Job for myapp.service failed because a timeout was exceeded</code></td>
+<td><code>Type=notify</code>/<code>forking</code> не сообщил о готовности за <code>TimeoutStartSec</code></td>
+<td>правильный <code>Type=</code>; для своих сервисов — <code>exec</code></td>
+</tr>
+<tr>
+<td>Работает после <code>restart</code>, но не после перезагрузки</td>
+<td>старт раньше сети или БД</td>
+<td><code>After=</code> + <code>Wants=network-online.target</code>, зависимость от БД</td>
+</tr>
+<tr>
+<td>Переменные окружения не видны сервису</td>
+<td>заданы в <code>/etc/environment</code> / <code>.bashrc</code></td>
+<td><code>Environment=</code> / <code>EnvironmentFile=</code> в юните</td>
+</tr>
+<tr>
+<td>Логов Python не видно в journal</td>
+<td>буферизация stdout</td>
+<td><code>Environment=PYTHONUNBUFFERED=1</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="_14">Частые ошибки</h2>
+<table>
+<thead>
+<tr>
+<th>Ошибка</th>
+<th>Последствие</th>
+<th>Как правильно</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Правка юнита в <code>/usr/lib/systemd/system/</code></td>
+<td>изменения пропадут при обновлении пакета</td>
+<td>drop-in через <code>systemctl edit</code></td>
+</tr>
+<tr>
+<td>Забыли <code>daemon-reload</code></td>
+<td>работает старая версия юнита</td>
+<td><code>daemon-reload</code> после каждой правки файла</td>
+</tr>
+<tr>
+<td><code>enable</code> без <code>start</code> (или наоборот)</td>
+<td>сервис не работает сейчас / не поднимется после перезагрузки</td>
+<td><code>enable --now</code></td>
+</tr>
+<tr>
+<td><code>After=</code> без <code>Requires=</code>/<code>Wants=</code> (или наоборот)</td>
+<td>нет зависимости / нет порядка</td>
+<td>обычно оба</td>
+</tr>
+<tr>
+<td>Сервис сам уходит в фон (<code>&amp;</code>, <code>daemon</code>) при <code>Type=simple</code></td>
+<td>systemd считает его упавшим</td>
+<td>процесс на переднем плане, <code>Type=exec</code></td>
+</tr>
+<tr>
+<td>shell-конструкции в <code>ExecStart</code></td>
+<td><code>|</code>, <code>&gt;</code>, <code>&amp;&amp;</code> передаются как аргументы</td>
+<td><code>/bin/sh -c '...'</code> или скрипт</td>
+</tr>
+<tr>
+<td>Нет <code>Restart=</code></td>
+<td>упал ночью — лежит до утра</td>
+<td><code>Restart=on-failure</code></td>
+</tr>
+<tr>
+<td>Сервис от root без причины</td>
+<td>взлом сервиса = root на сервере</td>
+<td><code>User=</code>, защита из раздела выше</td>
+</tr>
+<tr>
+<td>Журнал только в памяти</td>
+<td>после падения сервера логов нет</td>
+<td><code>Storage=persistent</code></td>
+</tr>
+<tr>
+<td><code>systemctl edit --full</code> для мелкой правки</td>
+<td>юнит «отрывается» от обновлений пакета</td>
+<td>обычный <code>systemctl edit</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="best-practices">Best Practices</h2>
+<ul>
+<li><strong>Свои юниты — в <code>/etc/systemd/system/</code>, изменения чужих — через drop-in.</strong></li>
+<li><strong>Процесс на переднем плане, логи в stdout</strong>, <code>Type=exec</code>, <code>Restart=on-failure</code>.</li>
+<li><strong>Отдельный пользователь</strong> и защита (<code>NoNewPrivileges</code>, <code>ProtectSystem</code>, <code>PrivateTmp</code>); проверка — <code>systemd-analyze security</code>.</li>
+<li><strong>Лимиты ресурсов</strong> (<code>MemoryMax</code>, <code>TasksMax</code>) для всего, что может разрастись.</li>
+<li><strong>Таймеры вместо cron</strong> для серверных задач: логи, <code>Persistent</code>, без наложений.</li>
+<li><strong>Постоянный журнал с лимитом размера.</strong></li>
+<li><strong><code>systemd-analyze verify</code> перед деплоем</strong>, юниты — в git и через Ansible.</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": [], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

@@ -1,0 +1,5528 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+        <link rel="canonical" href="https://FunnyJesus.github.io/MkDocsPracticum/proxy/">
+      
+      
+        <link rel="prev" href="../curl/">
+      
+      
+        <link rel="next" href="../databases/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>Прокси: настройка и инструменты - MkDocsPracticum</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    <body dir="ltr">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#_1" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href=".." title="MkDocsPracticum" class="md-header__button md-logo" aria-label="MkDocsPracticum" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            MkDocsPracticum
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Прокси: настройка и инструменты
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="MkDocsPracticum" class="md-nav__button md-logo" aria-label="MkDocsPracticum" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    MkDocsPracticum
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Главная
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../devops/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Что такое DevOps
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Собеседование
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Собеседование
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../interview-mantra/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Мантра: вопросы на каждый день
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../interview/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Вопросы к собеседованию DevOps
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Git
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Git
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../git/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Git
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../git-commands/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Git: команды с подробным описанием
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../git-cheatsheet/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Git: шпаргалка топ-20 команд
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Linux & Command
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Linux & Command
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../linux/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Linux: основы
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../linux-filesystem/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Linux: структура каталогов и куда что класть
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../linux-commands/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Linux: команды с подробным описанием
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../linux-cheatsheet/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Linux: шпаргалка топ-20 команд
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../systemd/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    systemd: сервисы, таймеры, журнал
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../linux-troubleshooting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Linux: диагностика и производительность
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../text-processing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Обработка текста: grep, regex, sed, awk, jq, yq
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../text-processing-cheatsheet/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Обработка текста: шпаргалка
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ssh/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SSH глубже: config, бастион, туннели, agent
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../tmux-vim/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    tmux и vim: минимум для работы на серверах
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CI
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    CI
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ci/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CI
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ci-cheatsheet/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CI: шпаргалка топ-20 конструкций
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CD (Continuous Delivery)
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    CD (Continuous Delivery)
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cd/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Continuous Delivery / Deployment (теория)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cd-strategies/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CD: стратегии деплоя (подробно)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cd-cheatsheet/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CD: шпаргалка топ-20
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" >
+        
+          
+          <label class="md-nav__link" for="__nav_8" id="__nav_8_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bash Script
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Bash Script
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../bash-scripts/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bash scripts
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../bash-first-scripts/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bash: первые полезные скрипты
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../bash-cheatsheet/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bash: шпаргалка топ-20 конструкций
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9" >
+        
+          
+          <label class="md-nav__link" for="__nav_9" id="__nav_9_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Python Script
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_9">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Python Script
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../python-scripts/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Python scripts
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../python-cheatsheet/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Python: шпаргалка топ-20 конструкций
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_10" >
+        
+          
+          <label class="md-nav__link" for="__nav_10" id="__nav_10_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Makefile
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_10_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_10">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Makefile
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../makefile/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Makefile
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../makefile-cheatsheet/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Makefile: шпаргалка
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_11" >
+        
+          
+          <label class="md-nav__link" for="__nav_11" id="__nav_11_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    IaC
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_11_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_11">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    IaC
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../iac/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    IaС
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../iac-commands/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    IaC: команды Terraform с подробным описанием
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../iac-cheatsheet/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    IaC: шпаргалка топ-20 команд Terraform
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../terraform-advanced/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Terraform: продвинутый уровень
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_12" >
+        
+          
+          <label class="md-nav__link" for="__nav_12" id="__nav_12_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ansible
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_12_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_12">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Ansible
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ansible/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ansible (теория)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ansible-commands/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ansible: команды с подробным описанием
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ansible-cheatsheet/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ansible: шпаргалка топ-20 конструкций
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_13" >
+        
+          
+          <label class="md-nav__link" for="__nav_13" id="__nav_13_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Docker
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_13_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_13">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Docker
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../docker/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Docker
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../docker-commands/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Docker: команды с подробным описанием
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../docker-cheatsheet/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Docker: шпаргалка топ-20 команд
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../registry/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Container Registry
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_14" >
+        
+          
+          <label class="md-nav__link" for="__nav_14" id="__nav_14_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Docker Compose
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_14_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_14">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Docker Compose
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../docker-compose/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Docker Compose
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../compose-networks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Сети в Docker Compose
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../compose-networks-cheatsheet/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Шпаргалка: сети в Docker Compose
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../load-balancing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Балансировка нагрузки (Load Balancing)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_15" >
+        
+          
+          <label class="md-nav__link" for="__nav_15" id="__nav_15_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Kubernetes
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_15_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_15">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Kubernetes
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../k8s/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Kubernetes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../k8s-commands/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Kubernetes: команды с подробным описанием
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../k8s-cheatsheet/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Kubernetes: шпаргалка топ-20 команд
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../k9s/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    k9s — быстрая навигация по кластеру
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../k8s-loadbalancer/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    LoadBalancer в Kubernetes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../gateway-api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Gateway API — замена Ingress (и ingress-nginx)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../kustomize/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Kustomize
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_16" >
+        
+          
+          <label class="md-nav__link" for="__nav_16" id="__nav_16_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Helm
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_16_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_16">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Helm
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../helm/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Helm
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../helm-podinfo/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Helm: production-ready чарт (podinfo)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../helm-cheatsheet/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Helm: шпаргалка команд
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../k8s-yaml-map/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Карта: где какой параметр в манифесте и в Helm
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../helm-practice/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Практикум: Helm на k8s-platform-lab
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_17" >
+        
+          
+          <label class="md-nav__link" for="__nav_17" id="__nav_17_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GitOps (Argo CD)
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_17_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_17">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    GitOps (Argo CD)
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../gitops/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GitOps и Argo CD
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../argocd-cheatsheet/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Argo CD: шпаргалка
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_18" >
+        
+          
+          <label class="md-nav__link" for="__nav_18" id="__nav_18_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Nginx
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_18_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_18">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Nginx
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../nginx/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Nginx
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../nginx-cheatsheet/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Nginx: шпаргалка
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_19" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_19" id="__nav_19_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Сети
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_19_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_19">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Сети
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../networking/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Сети
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../networking-cheatsheet/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Сети: шпаргалка топ-20 команд
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../curl/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    curl: главные флаги и приёмы
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Прокси: настройка и инструменты
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Прокси: настройка и инструменты
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Виды прокси
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Виды прокси">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Протоколы прокси
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Переменные окружения
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Переменные окружения">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#no_proxy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        no_proxy — что идёт мимо прокси
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Логин и пароль прокси
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Где задавать прокси
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Где задавать прокси">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Для всей системы и пользователей
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#systemd-" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        systemd-сервисы
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_8" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Пакетные менеджеры
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#git" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        git
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#docker" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Docker: три разных места
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#kubernetes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Kubernetes
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ansible" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ansible
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#java" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Java
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ssh" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        SSH через прокси
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tls-inspection" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Корпоративный прокси с подменой сертификатов (TLS inspection)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_9" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Инструменты
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Инструменты">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#-" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Прокси-серверы
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_10" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Кеширующие прокси для артефактов
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_11" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Отладка и перехват трафика
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#squid" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Squid: минимальный прокси для лаборатории
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_12" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Диагностика
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_13" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Частые ошибки
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#best-practices" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Best Practices
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_20" >
+        
+          
+          <label class="md-nav__link" for="__nav_20" id="__nav_20_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Базы данных и очереди
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_20_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_20">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Базы данных и очереди
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../databases/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Базы данных для DevOps (PostgreSQL)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../postgres-cheatsheet/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    PostgreSQL: шпаргалка
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../message-queues/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Очереди сообщений: Kafka и RabbitMQ
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_21" >
+        
+          
+          <label class="md-nav__link" for="__nav_21" id="__nav_21_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Мониторинг и логи
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_21_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_21">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Мониторинг и логи
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../monitoring/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Мониторинг и логирование
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../prometheus/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Prometheus и Alertmanager: настройка
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../grafana/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Grafana: настройка и provisioning
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../vector/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Vector: сбор и обработка логов
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../tracing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Трейсинг и OpenTelemetry
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../monitoring-cheatsheet/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Мониторинг: шпаргалка
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_22" >
+        
+          
+          <label class="md-nav__link" for="__nav_22" id="__nav_22_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SRE и надёжность
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_22_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_22">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    SRE и надёжность
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sre/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SRE: инциденты, on-call, postmortem, error budget
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../backup-dr/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Бэкапы и Disaster Recovery
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../incidents-practice/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Практика: 10 типовых инцидентов
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_23" >
+        
+          
+          <label class="md-nav__link" for="__nav_23" id="__nav_23_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Облака
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_23_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_23">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Облака
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cloud/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Облака
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cloud-init/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    cloud-init: первичная настройка виртуальных машин
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../openstack/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    OpenStack: работа через UI (Horizon) и CLI
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../openstack-cheatsheet/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    OpenStack: шпаргалка
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_24" >
+        
+          
+          <label class="md-nav__link" for="__nav_24" id="__nav_24_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Безопасность
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_24_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_24">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Безопасность
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../security/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Безопасность (DevSecOps)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../secrets/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Секреты: Vault, External Secrets, Sealed Secrets, SOPS
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_25" >
+        
+          
+          <label class="md-nav__link" for="__nav_25" id="__nav_25_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Практика
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_25_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_25">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Практика
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../start-checklist/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Памятка: от нуля до работающего сервиса
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../study-plan/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    План: 12 недель до уверенного джуна
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../project-e2e/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Сквозной проект: от кода до мониторинга
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../practice-tasks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Практические задания
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_26" >
+        
+          
+          <label class="md-nav__link" for="__nav_26" id="__nav_26_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Диплом: Momo Store
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_26_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_26">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Диплом: Momo Store
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../diploma-momo-store/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Дипломный проект: Momo Store
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../diploma-terraform/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Диплом: Terraform и облако
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../diploma-k8s/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Диплом: образы, Helm и кластер
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../diploma-cicd/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Диплом: CI/CD в GitLab
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../diploma-monitoring/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Диплом: мониторинг
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../diploma-troubleshooting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Диплом: журнал проблем
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../diploma-defense/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Диплом: вопросы для защиты
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Виды прокси
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Виды прокси">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Протоколы прокси
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Переменные окружения
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Переменные окружения">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#no_proxy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        no_proxy — что идёт мимо прокси
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Логин и пароль прокси
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Где задавать прокси
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Где задавать прокси">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Для всей системы и пользователей
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#systemd-" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        systemd-сервисы
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_8" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Пакетные менеджеры
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#git" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        git
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#docker" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Docker: три разных места
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#kubernetes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Kubernetes
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ansible" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ansible
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#java" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Java
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ssh" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        SSH через прокси
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tls-inspection" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Корпоративный прокси с подменой сертификатов (TLS inspection)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_9" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Инструменты
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Инструменты">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#-" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Прокси-серверы
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_10" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Кеширующие прокси для артефактов
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_11" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Отладка и перехват трафика
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#squid" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Squid: минимальный прокси для лаборатории
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_12" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Диагностика
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_13" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Частые ошибки
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#best-practices" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Best Practices
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="_1">Прокси: настройка и инструменты</h1>
+<blockquote>
+<p>Сети — <a href="../networking/">Сети</a>. Reverse proxy — <a href="../nginx/">Nginx</a>. Прокси в curl — <a href="../curl/">curl</a>. SOCKS через SSH — <a href="../ssh/">SSH</a>. Кеширующий registry — <a href="../registry/">Registry</a>.</p>
+</blockquote>
+<p><strong>Прокси</strong> — посредник между клиентом и сервером: клиент отправляет запрос прокси, а тот — дальше от своего имени. В DevOps прокси встречается в двух ролях:</p>
+<ul>
+<li><strong>на выход (egress)</strong> — корпоративная сеть или закрытый контур, где серверы ходят в интернет только через прокси. Отсюда половина проблем «apt/pip/docker pull не работает»;</li>
+<li><strong>на вход</strong> — reverse proxy перед приложениями (Nginx, HAProxy, Envoy, Ingress). Это отдельная тема — см. <a href="../nginx/">Nginx</a>.</li>
+</ul>
+<p>Эта страница — в основном про первую роль: как заставить все инструменты ходить через прокси и как это диагностировать.</p>
+<h2 id="_2">Виды прокси</h2>
+<table>
+<thead>
+<tr>
+<th>Вид</th>
+<th>Где стоит</th>
+<th>Кто о нём знает</th>
+<th>Примеры</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Forward proxy</strong></td>
+<td>перед <strong>клиентами</strong></td>
+<td>клиент явно настроен на прокси</td>
+<td>Squid, корпоративный прокси, tinyproxy</td>
+</tr>
+<tr>
+<td><strong>Reverse proxy</strong></td>
+<td>перед <strong>серверами</strong></td>
+<td>клиент не знает, думает, что говорит с сервером</td>
+<td>Nginx, HAProxy, Envoy, Traefik, Ingress</td>
+</tr>
+<tr>
+<td><strong>Transparent proxy</strong></td>
+<td>на маршруте трафика</td>
+<td>клиент <strong>не настроен</strong> — трафик перехватывается сетью (iptables, роутер)</td>
+<td>Squid в intercept-режиме, корпоративный шлюз</td>
+</tr>
+<tr>
+<td><strong>TLS-inspecting (MITM)</strong></td>
+<td>forward/transparent, который <strong>расшифровывает HTTPS</strong></td>
+<td>клиент видит сертификат, выпущенный корпоративным CA</td>
+<td>корпоративные шлюзы безопасности</td>
+</tr>
+</tbody>
+</table>
+<h3 id="_3">Протоколы прокси</h3>
+<table>
+<thead>
+<tr>
+<th>Протокол</th>
+<th>Как работает</th>
+<th>Схема в URL</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>HTTP proxy</strong> для <code>http://</code></td>
+<td>клиент шлёт прокси обычный запрос с полным URL (<code>GET http://site/path</code>), прокси видит всё</td>
+<td><code>http://proxy:3128</code></td>
+</tr>
+<tr>
+<td><strong>HTTP proxy для <code>https://</code></strong> (метод <code>CONNECT</code>)</td>
+<td>клиент просит <code>CONNECT site:443</code>, прокси открывает TCP-туннель, дальше идёт зашифрованный TLS — прокси видит только домен</td>
+<td><code>http://proxy:3128</code> (да, <code>http://</code> — это протокол <strong>до прокси</strong>)</td>
+</tr>
+<tr>
+<td><strong>HTTPS proxy</strong></td>
+<td>соединение <strong>до самого прокси</strong> тоже в TLS</td>
+<td><code>https://proxy:3129</code></td>
+</tr>
+<tr>
+<td><strong>SOCKS5</strong></td>
+<td>универсальный TCP-туннель, не только HTTP (SSH, базы данных)</td>
+<td><code>socks5://host:1080</code></td>
+</tr>
+<tr>
+<td><strong>SOCKS5h</strong></td>
+<td>то же, но <strong>DNS тоже резолвит прокси</strong> (важно для внутренних имён)</td>
+<td><code>socks5h://host:1080</code></td>
+</tr>
+</tbody>
+</table>
+<div class="highlight"><pre><span></span><code>curl<span class="w"> </span>-v<span class="w"> </span>-x<span class="w"> </span>http://proxy.corp:3128<span class="w"> </span>https://example.com<span class="w"> </span><span class="m">2</span>&gt;<span class="p">&amp;</span><span class="m">1</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>-E<span class="w"> </span><span class="s2">"CONNECT|Proxy|HTTP/"</span>
+<span class="c1"># &gt; CONNECT example.com:443 HTTP/1.1</span>
+<span class="c1"># &lt; HTTP/1.1 200 Connection established        ← туннель открыт, дальше TLS с example.com</span>
+</code></pre></div>
+<h2 id="_4">Переменные окружения</h2>
+<p>Большинство консольных инструментов (curl, wget, pip, git, apt, Docker CLI, kubectl, helm, terraform, Go- и Python-программы) берут прокси из переменных:</p>
+<div class="highlight"><pre><span></span><code><span class="nb">export</span><span class="w"> </span><span class="nv">http_proxy</span><span class="o">=</span>http://proxy.corp:3128
+<span class="nb">export</span><span class="w"> </span><span class="nv">https_proxy</span><span class="o">=</span>http://proxy.corp:3128<span class="w">        </span><span class="c1"># для https:// — обычно тот же http:// прокси (CONNECT)</span>
+<span class="nb">export</span><span class="w"> </span><span class="nv">no_proxy</span><span class="o">=</span>localhost,127.0.0.1,::1,.corp,.svc,.cluster.local,10.0.0.0/8,192.168.0.0/16
+<span class="nb">export</span><span class="w"> </span><span class="nv">HTTP_PROXY</span><span class="o">=</span><span class="nv">$http_proxy</span><span class="w"> </span><span class="nv">HTTPS_PROXY</span><span class="o">=</span><span class="nv">$https_proxy</span><span class="w"> </span><span class="nv">NO_PROXY</span><span class="o">=</span><span class="nv">$no_proxy</span><span class="w">   </span><span class="c1"># и в верхнем регистре</span>
+<span class="c1"># export all_proxy=socks5h://127.0.0.1:1080      # для всех протоколов (curl)</span>
+</code></pre></div>
+<blockquote>
+<p><strong><code>sudo</code> по умолчанию сбрасывает переменные окружения</strong> (<code>env_reset</code> в sudoers). Поэтому <code>curl</code> у тебя работает через прокси, а <code>sudo apt update</code> — идёт напрямую и висит. Варианты: <code>sudo -E apt update</code> (сохранить окружение), <code>Defaults env_keep += "http_proxy https_proxy no_proxy HTTP_PROXY HTTPS_PROXY NO_PROXY"</code> в <code>/etc/sudoers.d/proxy</code> (через <code>visudo -f</code>), а для apt надёжнее всего — его собственный конфиг (ниже).</p>
+</blockquote>
+<p><strong>Задавай обе формы — строчную и прописную.</strong> Инструменты читают разное:</p>
+<table>
+<thead>
+<tr>
+<th>Инструмент</th>
+<th>Что читает</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>curl</td>
+<td><code>http_proxy</code> — <strong>только строчными</strong> (прописную <code>HTTP_PROXY</code> игнорирует из соображений безопасности); <code>https_proxy</code>/<code>HTTPS_PROXY</code>, <code>no_proxy</code>/<code>NO_PROXY</code> — обе</td>
+</tr>
+<tr>
+<td>wget</td>
+<td>строчные</td>
+</tr>
+<tr>
+<td>Go-программы (Docker CLI, kubectl, helm, terraform)</td>
+<td>обе, приоритет у прописных</td>
+</tr>
+<tr>
+<td>Python <code>requests</code>, <code>pip</code></td>
+<td>обе</td>
+</tr>
+<tr>
+<td>Node.js</td>
+<td>сам <strong>не читает</strong>; npm — свой конфиг, библиотеки — по-разному</td>
+</tr>
+<tr>
+<td>Java</td>
+<td><strong>не читает</strong>, нужны <code>-Dhttps.proxyHost=...</code></td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>Проверено на curl 8.7.1: с одной лишь <code>HTTP_PROXY=...</code> curl идёт напрямую, с <code>http_proxy=...</code> — через прокси.</p>
+</blockquote>
+<h3 id="no_proxy">no_proxy — что идёт мимо прокси</h3>
+<p>Самая частая причина проблем: <strong>внутренние адреса отправляются на внешний прокси</strong>, а он о них ничего не знает → таймауты, 403, 503.</p>
+<div class="highlight"><pre><span></span><code><span class="nv">no_proxy</span><span class="o">=</span>localhost,127.0.0.1,::1,.corp.example.com,.svc,.cluster.local,10.0.0.0/8,172.16.0.0/12,192.168.0.0/16,169.254.169.254
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Запись</th>
+<th>Что исключает</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>localhost</code>, <code>127.0.0.1</code>, <code>::1</code></td>
+<td>локальные сервисы</td>
+</tr>
+<tr>
+<td><code>.corp.example.com</code> или <code>corp.example.com</code></td>
+<td>домен и все поддомены (у большинства инструментов ведущая точка необязательна)</td>
+</tr>
+<tr>
+<td><code>10.0.0.0/8</code></td>
+<td>подсеть — <strong>CIDR понимают</strong> curl ≥ 7.86, Go, Python requests; <strong>не понимают</strong> wget и многие старые утилиты — там перечисляй хосты</td>
+</tr>
+<tr>
+<td><code>.svc</code>, <code>.cluster.local</code></td>
+<td>сервисы Kubernetes</td>
+</tr>
+<tr>
+<td><code>169.254.169.254</code></td>
+<td>metadata service облака (иначе cloud-init и агенты облака сломаются)</td>
+</tr>
+<tr>
+<td><code>*</code></td>
+<td>вообще без прокси</td>
+</tr>
+</tbody>
+</table>
+<p>Правила разбора <code>no_proxy</code> <strong>не стандартизированы</strong>: wildcard <code>*.corp</code> понимают не все, порты в записи — тоже. Самый совместимый вариант — домены с точкой в начале и отдельные IP.</p>
+<h3 id="_5">Логин и пароль прокси</h3>
+<div class="highlight"><pre><span></span><code><span class="nb">export</span><span class="w"> </span><span class="nv">https_proxy</span><span class="o">=</span>http://user:p%40ssw0rd@proxy.corp:3128<span class="w">     </span><span class="c1"># спецсимволы в пароле — URL-кодировать (@ → %40)</span>
+curl<span class="w"> </span>-x<span class="w"> </span>http://proxy.corp:3128<span class="w"> </span>-U<span class="w"> </span>user:password<span class="w"> </span>https://example.com
+</code></pre></div>
+<p>Пароль в переменной окружения виден в <code>/proc/&lt;pid&gt;/environ</code>, в <code>docker inspect</code>, в логах CI при <code>env</code>. Для прокси с авторизацией лучше выдавать сервисным учёткам отдельные логины или использовать прокси с авторизацией по IP.</p>
+<h2 id="_6">Где задавать прокси</h2>
+<h3 id="_7">Для всей системы и пользователей</h3>
+<div class="highlight"><pre><span></span><code><span class="c1"># /etc/environment — читается при входе (PAM); без export, просто KEY=value</span>
+<span class="nv">http_proxy</span><span class="o">=</span>http://proxy.corp:3128
+<span class="nv">https_proxy</span><span class="o">=</span>http://proxy.corp:3128
+<span class="nv">no_proxy</span><span class="o">=</span>localhost,127.0.0.1,.corp
+<span class="nv">HTTP_PROXY</span><span class="o">=</span>http://proxy.corp:3128
+<span class="nv">HTTPS_PROXY</span><span class="o">=</span>http://proxy.corp:3128
+<span class="nv">NO_PROXY</span><span class="o">=</span>localhost,127.0.0.1,.corp
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><span class="c1"># /etc/profile.d/proxy.sh — для login-shell</span>
+<span class="nb">export</span><span class="w"> </span><span class="nv">http_proxy</span><span class="o">=</span>http://proxy.corp:3128<span class="w"> </span><span class="nv">https_proxy</span><span class="o">=</span>http://proxy.corp:3128<span class="w"> </span><span class="nv">no_proxy</span><span class="o">=</span>localhost,127.0.0.1,.corp
+<span class="nb">export</span><span class="w"> </span><span class="nv">HTTP_PROXY</span><span class="o">=</span><span class="nv">$http_proxy</span><span class="w"> </span><span class="nv">HTTPS_PROXY</span><span class="o">=</span><span class="nv">$https_proxy</span><span class="w"> </span><span class="nv">NO_PROXY</span><span class="o">=</span><span class="nv">$no_proxy</span>
+</code></pre></div>
+<blockquote>
+<p><strong>systemd-сервисы эти файлы не читают.</strong> Переменные из <code>/etc/environment</code> и <code>profile.d</code> видны в твоём shell, но не в dockerd, containerd, kubelet или своём сервисе. Для них — <code>Environment=</code> в юните (ниже).</p>
+</blockquote>
+<h3 id="systemd-">systemd-сервисы</h3>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>systemctl<span class="w"> </span>edit<span class="w"> </span>myapp<span class="w">       </span><span class="c1"># создаст drop-in /etc/systemd/system/myapp.service.d/override.conf</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><span class="k">[Service]</span>
+<span class="na">Environment</span><span class="o">=</span><span class="s">"HTTP_PROXY=http://proxy.corp:3128"</span>
+<span class="na">Environment</span><span class="o">=</span><span class="s">"HTTPS_PROXY=http://proxy.corp:3128"</span>
+<span class="na">Environment</span><span class="o">=</span><span class="s">"NO_PROXY=localhost,127.0.0.1,.corp,10.0.0.0/8"</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>systemctl<span class="w"> </span>daemon-reload<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>sudo<span class="w"> </span>systemctl<span class="w"> </span>restart<span class="w"> </span>myapp
+systemctl<span class="w"> </span>show<span class="w"> </span>myapp<span class="w"> </span>--property<span class="o">=</span>Environment<span class="w">      </span><span class="c1"># проверить, что переменные попали в сервис</span>
+</code></pre></div>
+<p>Для всех сервисов сразу — <code>DefaultEnvironment=</code> в <code>/etc/systemd/system.conf.d/proxy.conf</code> (применится после <code>systemctl daemon-reexec</code>), но точечные drop-in-ы понятнее.</p>
+<h3 id="_8">Пакетные менеджеры</h3>
+<div class="highlight"><pre><span></span><code><span class="c1"># apt — /etc/apt/apt.conf.d/95proxy</span>
+Acquire::http::Proxy<span class="w"> </span><span class="s2">"http://proxy.corp:3128"</span><span class="p">;</span>
+Acquire::https::Proxy<span class="w"> </span><span class="s2">"http://proxy.corp:3128"</span><span class="p">;</span>
+Acquire::http::Proxy::apt.corp.example.com<span class="w"> </span><span class="s2">"DIRECT"</span><span class="p">;</span><span class="w">     </span><span class="c1"># внутреннее зеркало — напрямую</span>
+
+<span class="c1"># dnf / yum — /etc/dnf/dnf.conf (или /etc/yum.conf), секция [main]</span>
+<span class="nv">proxy</span><span class="o">=</span>http://proxy.corp:3128
+
+<span class="c1"># snap</span>
+sudo<span class="w"> </span>snap<span class="w"> </span><span class="nb">set</span><span class="w"> </span>system<span class="w"> </span>proxy.http<span class="o">=</span>http://proxy.corp:3128<span class="w"> </span>proxy.https<span class="o">=</span>http://proxy.corp:3128
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><span class="c1"># pip — разово или в ~/.config/pip/pip.conf / /etc/pip.conf</span>
+pip<span class="w"> </span>install<span class="w"> </span>--proxy<span class="w"> </span>http://proxy.corp:3128<span class="w"> </span>requests
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><span class="c1"># pip.conf</span>
+<span class="k">[global]</span>
+<span class="na">proxy</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">http://proxy.corp:3128</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><span class="c1"># npm</span>
+npm<span class="w"> </span>config<span class="w"> </span><span class="nb">set</span><span class="w"> </span>proxy<span class="w"> </span>http://proxy.corp:3128
+npm<span class="w"> </span>config<span class="w"> </span><span class="nb">set</span><span class="w"> </span>https-proxy<span class="w"> </span>http://proxy.corp:3128
+npm<span class="w"> </span>config<span class="w"> </span><span class="nb">set</span><span class="w"> </span>noproxy<span class="w"> </span><span class="s2">"localhost,.corp"</span>
+</code></pre></div>
+<h3 id="git">git</h3>
+<div class="highlight"><pre><span></span><code>git<span class="w"> </span>config<span class="w"> </span>--global<span class="w"> </span>http.proxy<span class="w"> </span>http://proxy.corp:3128
+git<span class="w"> </span>config<span class="w"> </span>--global<span class="w"> </span>http.https://gitlab.corp.example.com.proxy<span class="w"> </span><span class="s2">""</span><span class="w">     </span><span class="c1"># внутренний GitLab — без прокси</span>
+git<span class="w"> </span>config<span class="w"> </span>--global<span class="w"> </span>--get-regexp<span class="w"> </span><span class="s1">'http.*proxy'</span><span class="w">                        </span><span class="c1"># что настроено</span>
+git<span class="w"> </span>config<span class="w"> </span>--global<span class="w"> </span>--unset<span class="w"> </span>http.proxy
+</code></pre></div>
+<p>Это для git по <strong>HTTPS</strong>. Git по <strong>SSH</strong> прокси из <code>http.proxy</code> не использует — см. «SSH через прокси».</p>
+<h3 id="docker">Docker: три разных места</h3>
+<p>Самая запутанная часть: у Docker <strong>три независимых</strong> настройки прокси.</p>
+<table>
+<thead>
+<tr>
+<th>Что ходит в сеть</th>
+<th>Где настраивается</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>dockerd</strong> — <code>docker pull</code>, <code>docker push</code>, скачивание образов</td>
+<td>systemd drop-in для <code>docker.service</code> или <code>"proxies"</code> в <code>/etc/docker/daemon.json</code> (Docker 23+)</td>
+</tr>
+<tr>
+<td><strong>сборка</strong> — <code>RUN apt-get install</code> внутри <code>docker build</code></td>
+<td><code>~/.docker/config.json</code> (<code>proxies</code>) или <code>--build-arg HTTP_PROXY=...</code></td>
+</tr>
+<tr>
+<td><strong>контейнеры</strong> при работе</td>
+<td><code>~/.docker/config.json</code> (подставляется в новые контейнеры) или <code>-e HTTPS_PROXY=...</code> / <code>environment:</code> в compose</td>
+</tr>
+</tbody>
+</table>
+<div class="highlight"><pre><span></span><code><span class="c1"># 1. dockerd — /etc/systemd/system/docker.service.d/http-proxy.conf</span>
+<span class="o">[</span>Service<span class="o">]</span>
+<span class="nv">Environment</span><span class="o">=</span><span class="s2">"HTTP_PROXY=http://proxy.corp:3128"</span>
+<span class="nv">Environment</span><span class="o">=</span><span class="s2">"HTTPS_PROXY=http://proxy.corp:3128"</span>
+<span class="nv">Environment</span><span class="o">=</span><span class="s2">"NO_PROXY=localhost,127.0.0.1,registry.corp.example.com"</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>systemctl<span class="w"> </span>daemon-reload<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>sudo<span class="w"> </span>systemctl<span class="w"> </span>restart<span class="w"> </span>docker
+docker<span class="w"> </span>info<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>-i<span class="w"> </span>proxy<span class="w">          </span><span class="c1"># HTTP Proxy / HTTPS Proxy / No Proxy — то, что видит dockerd</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><span class="c1">// или /etc/docker/daemon.json (Docker 23+) — вместо systemd drop-in</span>
+<span class="p">{</span>
+<span class="w">  </span><span class="nt">"proxies"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"http-proxy"</span><span class="p">:</span><span class="w"> </span><span class="s2">"http://proxy.corp:3128"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"https-proxy"</span><span class="p">:</span><span class="w"> </span><span class="s2">"http://proxy.corp:3128"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"no-proxy"</span><span class="p">:</span><span class="w"> </span><span class="s2">"localhost,127.0.0.1,registry.corp.example.com"</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><span class="c1">// 2 и 3. ~/.docker/config.json — клиент подставит переменные в сборку и в новые контейнеры</span>
+<span class="p">{</span>
+<span class="w">  </span><span class="nt">"proxies"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"default"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">      </span><span class="nt">"httpProxy"</span><span class="p">:</span><span class="w"> </span><span class="s2">"http://proxy.corp:3128"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"httpsProxy"</span><span class="p">:</span><span class="w"> </span><span class="s2">"http://proxy.corp:3128"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"noProxy"</span><span class="p">:</span><span class="w"> </span><span class="s2">"localhost,127.0.0.1,.corp"</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><span class="c1"># или разово при сборке (HTTP_PROXY и т.п. — предопределённые build-arg, их не нужно объявлять через ARG)</span>
+docker<span class="w"> </span>build<span class="w"> </span>--build-arg<span class="w"> </span><span class="nv">HTTPS_PROXY</span><span class="o">=</span>http://proxy.corp:3128<span class="w"> </span>--build-arg<span class="w"> </span><span class="nv">NO_PROXY</span><span class="o">=</span>.corp<span class="w"> </span>-t<span class="w"> </span>app<span class="w"> </span>.
+</code></pre></div>
+<blockquote>
+<p><strong>Не прописывай прокси через <code>ENV</code> в Dockerfile</strong> — он «запечётся» в образ и будет мешать в любом другом окружении. Передавай через <code>--build-arg</code> или <code>config.json</code>.</p>
+</blockquote>
+<h3 id="kubernetes">Kubernetes</h3>
+<table>
+<thead>
+<tr>
+<th>Что</th>
+<th>Где</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Скачивание образов</strong> (containerd / CRI-O на каждой ноде)</td>
+<td>systemd drop-in для <code>containerd.service</code> / <code>crio.service</code> — как для Docker</td>
+</tr>
+<tr>
+<td><strong>kubelet</strong></td>
+<td>обычно прокси не нужен; если нужен — drop-in <code>kubelet.service</code></td>
+</tr>
+<tr>
+<td><strong>Поды</strong>, которым нужен интернет</td>
+<td>переменные в манифесте (<code>env</code>) или через values чарта</td>
+</tr>
+<tr>
+<td><strong>kubectl / helm</strong> на твоей машине</td>
+<td>переменные окружения или <code>proxy-url</code> в kubeconfig</td>
+</tr>
+</tbody>
+</table>
+<div class="highlight"><pre><span></span><code><span class="c1"># /etc/systemd/system/containerd.service.d/http-proxy.conf</span>
+<span class="k">[Service]</span>
+<span class="na">Environment</span><span class="o">=</span><span class="s">"HTTP_PROXY=http://proxy.corp:3128"</span>
+<span class="na">Environment</span><span class="o">=</span><span class="s">"HTTPS_PROXY=http://proxy.corp:3128"</span>
+<span class="na">Environment</span><span class="o">=</span><span class="s">"NO_PROXY=localhost,127.0.0.1,10.96.0.0/12,10.244.0.0/16,.svc,.cluster.local,192.168.0.0/16,registry.corp.example.com"</span>
+</code></pre></div>
+<p><strong><code>NO_PROXY</code> в кластере обязательно включает:</strong> CIDR сервисов (по умолчанию <code>10.96.0.0/12</code>), CIDR подов (зависит от CNI, например <code>10.244.0.0/16</code>), сеть нод, <code>.svc</code>, <code>.cluster.local</code>, адрес API-сервера, внутренний registry. Иначе запросы к другим сервисам кластера уйдут на корпоративный прокси.</p>
+<div class="highlight"><pre><span></span><code><span class="c1"># под, которому нужен интернет через прокси</span>
+<span class="nt">env</span><span class="p">:</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">HTTPS_PROXY</span>
+<span class="w">    </span><span class="nt">value</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">http://proxy.corp:3128</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">NO_PROXY</span>
+<span class="w">    </span><span class="nt">value</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">localhost,127.0.0.1,.svc,.cluster.local,10.96.0.0/12,10.244.0.0/16</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><span class="c1"># kubeconfig: доступ к API-серверу через прокси (kubectl, helm и client-go)</span>
+<span class="nt">clusters</span><span class="p">:</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">prod</span>
+<span class="w">    </span><span class="nt">cluster</span><span class="p">:</span>
+<span class="w">      </span><span class="nt">server</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://k8s-api.example.com:6443</span>
+<span class="w">      </span><span class="nt">proxy-url</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">socks5://127.0.0.1:1080</span><span class="w">      </span><span class="c1"># или http://proxy.corp:3128</span>
+</code></pre></div>
+<blockquote>
+<p><code>kubectl proxy</code> и <code>kubectl port-forward</code> — <strong>другое</strong>: это локальный проброс к API-серверу и к поду, а не прокси для исходящего трафика.</p>
+</blockquote>
+<h3 id="ansible">Ansible</h3>
+<div class="highlight"><pre><span></span><code><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">hosts</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">all</span>
+<span class="w">  </span><span class="nt">environment</span><span class="p">:</span><span class="w">                           </span><span class="c1"># для всех задач плейбука</span>
+<span class="w">    </span><span class="nt">http_proxy</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">http://proxy.corp:3128</span>
+<span class="w">    </span><span class="nt">https_proxy</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">http://proxy.corp:3128</span>
+<span class="w">    </span><span class="nt">no_proxy</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">localhost,127.0.0.1,.corp</span>
+<span class="w">  </span><span class="nt">tasks</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">ansible.builtin.apt</span><span class="p">:</span>
+<span class="w">        </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">nginx</span>
+<span class="w">        </span><span class="nt">update_cache</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+</code></pre></div>
+<h3 id="java">Java</h3>
+<div class="highlight"><pre><span></span><code>java<span class="w"> </span>-Dhttp.proxyHost<span class="o">=</span>proxy.corp<span class="w"> </span>-Dhttp.proxyPort<span class="o">=</span><span class="m">3128</span><span class="w"> </span><span class="se">\</span>
+<span class="w">     </span>-Dhttps.proxyHost<span class="o">=</span>proxy.corp<span class="w"> </span>-Dhttps.proxyPort<span class="o">=</span><span class="m">3128</span><span class="w"> </span><span class="se">\</span>
+<span class="w">     </span>-Dhttp.nonProxyHosts<span class="o">=</span><span class="s2">"localhost|127.0.0.1|*.corp"</span><span class="w"> </span>-jar<span class="w"> </span>app.jar
+<span class="c1"># или JAVA_TOOL_OPTIONS="-Dhttps.proxyHost=... ..." — подхватит любой java-процесс</span>
+</code></pre></div>
+<h2 id="ssh">SSH через прокси</h2>
+<p>SSH не использует <code>http_proxy</code>. Варианты:</p>
+<div class="highlight"><pre><span></span><code># ~/.ssh/config
+
+# через HTTP-прокси (метод CONNECT) — нужен netcat из OpenBSD (nc -X)
+Host github.com
+    ProxyCommand nc -X connect -x proxy.corp:3128 %h %p
+
+# через SOCKS5
+Host *.internal
+    ProxyCommand nc -X 5 -x 127.0.0.1:1080 %h %p
+
+# через бастион — это не прокси, а ProxyJump (см. раздел SSH)
+Host 10.0.1.*
+    ProxyJump bastion
+</code></pre></div>
+<blockquote>
+<p>Корпоративные прокси часто разрешают <code>CONNECT</code> только на порт 443. Тогда для GitHub по SSH используй <code>Host github.com</code> → <code>HostName ssh.github.com</code>, <code>Port 443</code>.</p>
+</blockquote>
+<h2 id="tls-inspection">Корпоративный прокси с подменой сертификатов (TLS inspection)</h2>
+<p>Такой прокси расшифровывает HTTPS: клиент получает сертификат не <code>github.com</code>, а выпущенный <strong>корпоративным CA</strong>. Пока этот CA не добавлен в доверенные, всё падает с ошибками сертификата:</p>
+<div class="highlight"><pre><span></span><code>curl: (60) SSL certificate problem: unable to get local issuer certificate
+pip: SSLError(SSLCertVerificationError('certificate verify failed: unable to get local issuer certificate'))
+x509: certificate signed by unknown authority        ← Go: docker, kubectl, helm, terraform
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><span class="c1"># посмотреть, кто на самом деле выдал сертификат</span>
+curl<span class="w"> </span>-vI<span class="w"> </span>https://github.com<span class="w"> </span><span class="m">2</span>&gt;<span class="p">&amp;</span><span class="m">1</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>-E<span class="w"> </span><span class="s2">"issuer:|subject:"</span>
+<span class="c1">#  issuer: CN=Corp TLS Inspection CA   ← не DigiCert/Let's Encrypt — значит, прокси подменяет</span>
+</code></pre></div>
+<p><strong>Правильно — добавить корпоративный CA</strong>, а не отключать проверку (<code>-k</code>, <code>verify=False</code>, <code>--trusted-host</code>):</p>
+<table>
+<thead>
+<tr>
+<th>Где</th>
+<th>Как</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Система (Debian/Ubuntu)</td>
+<td><code>cp corp-ca.crt /usr/local/share/ca-certificates/ &amp;&amp; update-ca-certificates</code></td>
+</tr>
+<tr>
+<td>Система (RHEL)</td>
+<td><code>cp corp-ca.crt /etc/pki/ca-trust/source/anchors/ &amp;&amp; update-ca-trust</code></td>
+</tr>
+<tr>
+<td>Docker daemon</td>
+<td>системный CA + <code>systemctl restart docker</code></td>
+</tr>
+<tr>
+<td>Python <code>requests</code></td>
+<td>у него свой набор CA (<code>certifi</code>) — <code>export REQUESTS_CA_BUNDLE=/etc/ssl/certs/ca-certificates.crt</code></td>
+</tr>
+<tr>
+<td>pip</td>
+<td><code>pip config set global.cert /etc/ssl/certs/ca-certificates.crt</code></td>
+</tr>
+<tr>
+<td>Node.js</td>
+<td><code>export NODE_EXTRA_CA_CERTS=/path/corp-ca.crt</code></td>
+</tr>
+<tr>
+<td>git</td>
+<td>использует системный CA; иначе <code>git config --global http.sslCAInfo /path/corp-ca.crt</code></td>
+</tr>
+<tr>
+<td>Java</td>
+<td><code>keytool -importcert -cacerts -alias corp -file corp-ca.crt</code></td>
+</tr>
+<tr>
+<td>Контейнеры</td>
+<td>CA нужно положить <strong>в образ</strong> (или смонтировать) и выполнить <code>update-ca-certificates</code></td>
+</tr>
+</tbody>
+</table>
+<div class="highlight"><pre><span></span><code><span class="c"># Dockerfile на Debian-базе</span>
+<span class="k">COPY</span><span class="w"> </span>corp-ca.crt<span class="w"> </span>/usr/local/share/ca-certificates/corp-ca.crt
+<span class="k">RUN</span><span class="w"> </span>update-ca-certificates
+</code></pre></div>
+<h2 id="_9">Инструменты</h2>
+<h3 id="-">Прокси-серверы</h3>
+<table>
+<thead>
+<tr>
+<th>Инструмент</th>
+<th>Для чего</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Squid</strong></td>
+<td>классический forward proxy: ACL, кеширование, авторизация, логи. Стандарт корпоративных и лабораторных прокси</td>
+</tr>
+<tr>
+<td><strong>tinyproxy</strong></td>
+<td>минимальный HTTP-прокси, конфиг в несколько строк — для тестов и маленьких контуров</td>
+</tr>
+<tr>
+<td><strong>Dante</strong>, <strong>microsocks</strong></td>
+<td>SOCKS5-серверы</td>
+</tr>
+<tr>
+<td><code>ssh -D</code></td>
+<td>SOCKS5-прокси «на коленке» через любой SSH-доступ — см. <a href="../ssh/">SSH</a></td>
+</tr>
+<tr>
+<td><strong>Nginx</strong>, <strong>HAProxy</strong>, <strong>Envoy</strong>, <strong>Traefik</strong></td>
+<td>reverse proxy и балансировщики — см. <a href="../nginx/">Nginx</a></td>
+</tr>
+</tbody>
+</table>
+<h3 id="_10">Кеширующие прокси для артефактов</h3>
+<p>Вместо общего прокси в интернет закрытые контуры часто используют <strong>прокси-репозитории</strong>: сервер скачивает пакеты из интернета один раз и раздаёт их внутри.</p>
+<table>
+<thead>
+<tr>
+<th>Инструмент</th>
+<th>Что проксирует</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Nexus Repository</strong>, <strong>JFrog Artifactory</strong></td>
+<td>всё сразу: apt, yum, pip, npm, Maven, Docker, Helm</td>
+</tr>
+<tr>
+<td><strong>Harbor</strong> (proxy cache), <code>registry:2</code> (pull-through)</td>
+<td>Docker-образы — см. <a href="../registry/">Registry</a></td>
+</tr>
+<tr>
+<td><strong>apt-cacher-ng</strong></td>
+<td>пакеты apt</td>
+</tr>
+<tr>
+<td><strong>devpi</strong></td>
+<td>пакеты pip</td>
+</tr>
+<tr>
+<td><strong>Verdaccio</strong></td>
+<td>пакеты npm</td>
+</tr>
+</tbody>
+</table>
+<h3 id="_11">Отладка и перехват трафика</h3>
+<table>
+<thead>
+<tr>
+<th>Инструмент</th>
+<th>Для чего</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>mitmproxy</strong> (<code>mitmproxy</code>, <code>mitmweb</code>, <code>mitmdump</code>)</td>
+<td>перехват и просмотр HTTP(S)-запросов приложения: заголовки, тела, тайминги; можно менять запросы на лету</td>
+</tr>
+<tr>
+<td>Charles, Fiddler, Burp Suite</td>
+<td>то же с GUI (Burp — для тестирования безопасности)</td>
+</tr>
+<tr>
+<td><strong>proxychains-ng</strong></td>
+<td>заставить <strong>любую</strong> программу ходить через SOCKS/HTTP-прокси, даже если она не умеет</td>
+</tr>
+<tr>
+<td><code>curl -v -x ...</code></td>
+<td>проверить сам прокси</td>
+</tr>
+</tbody>
+</table>
+<div class="highlight"><pre><span></span><code><span class="c1"># посмотреть, какие запросы делает утилита</span>
+mitmweb<span class="w"> </span>--listen-port<span class="w"> </span><span class="m">8080</span><span class="w">          </span><span class="c1"># веб-интерфейс на http://127.0.0.1:8081</span>
+<span class="nv">HTTPS_PROXY</span><span class="o">=</span>http://127.0.0.1:8080<span class="w"> </span><span class="nv">SSL_CERT_FILE</span><span class="o">=</span>~/.mitmproxy/mitmproxy-ca-cert.pem<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>python3<span class="w"> </span>script.py
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><span class="c1"># proxychains: всё через SOCKS-туннель на бастион</span>
+ssh<span class="w"> </span>-D<span class="w"> </span><span class="m">1080</span><span class="w"> </span>-N<span class="w"> </span>-f<span class="w"> </span>bastion
+<span class="c1"># /etc/proxychains.conf (или ~/.proxychains/proxychains.conf): socks5 127.0.0.1 1080</span>
+proxychains4<span class="w"> </span>psql<span class="w"> </span>-h<span class="w"> </span>db.internal<span class="w"> </span>-U<span class="w"> </span>app<span class="w"> </span>appdb
+</code></pre></div>
+<h3 id="squid">Squid: минимальный прокси для лаборатории</h3>
+<div class="highlight"><pre><span></span><code>docker<span class="w"> </span>run<span class="w"> </span>-d<span class="w"> </span>--name<span class="w"> </span>squid<span class="w"> </span>-p<span class="w"> </span><span class="m">3128</span>:3128<span class="w"> </span>-v<span class="w"> </span><span class="k">$(</span><span class="nb">pwd</span><span class="k">)</span>/squid.conf:/etc/squid/squid.conf:ro<span class="w"> </span>ubuntu/squid
+</code></pre></div>
+<div class="highlight"><pre><span></span><code># squid.conf — разрешить только своей сети и только нужные домены
+http_port 3128
+
+acl localnet src 10.0.0.0/8 172.16.0.0/12 192.168.0.0/16
+acl SSL_ports port 443
+acl Safe_ports port 80 443
+acl CONNECT method CONNECT
+acl allowed_sites dstdomain .ubuntu.com .docker.io .docker.com .pypi.org .pythonhosted.org .github.com .githubusercontent.com
+
+http_access deny !Safe_ports
+http_access deny CONNECT !SSL_ports
+http_access allow localnet allowed_sites
+http_access deny all
+
+access_log stdio:/var/log/squid/access.log
+</code></pre></div>
+<div class="highlight"><pre><span></span><code>curl<span class="w"> </span>-x<span class="w"> </span>http://127.0.0.1:3128<span class="w"> </span>-sSI<span class="w"> </span>https://pypi.org<span class="w"> </span><span class="p">|</span><span class="w"> </span>head<span class="w"> </span>-1<span class="w">      </span><span class="c1"># разрешено</span>
+curl<span class="w"> </span>-x<span class="w"> </span>http://127.0.0.1:3128<span class="w"> </span>-sSI<span class="w"> </span>https://example.com<span class="w"> </span><span class="p">|</span><span class="w"> </span>head<span class="w"> </span>-1<span class="w">   </span><span class="c1"># 403 Forbidden от squid</span>
+docker<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>squid<span class="w"> </span>tail<span class="w"> </span>-f<span class="w"> </span>/var/log/squid/access.log<span class="w">                </span><span class="c1"># кто куда ходит</span>
+</code></pre></div>
+<p>Это и есть <strong>egress-контроль</strong>: серверы ходят в интернет только по белому списку доменов, а каждый запрос виден в логе.</p>
+<h2 id="_12">Диагностика</h2>
+<div class="highlight"><pre><span></span><code>env<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>-i<span class="w"> </span>proxy<span class="w">                                    </span><span class="c1"># что задано в текущем shell</span>
+cat<span class="w"> </span>/proc/<span class="k">$(</span>pidof<span class="w"> </span>dockerd<span class="k">)</span>/environ<span class="w"> </span><span class="p">|</span><span class="w"> </span>tr<span class="w"> </span><span class="s1">'\0'</span><span class="w"> </span><span class="s1">'\n'</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>-i<span class="w"> </span>proxy<span class="w">    </span><span class="c1"># что видит конкретный процесс</span>
+systemctl<span class="w"> </span>show<span class="w"> </span>docker<span class="w"> </span>containerd<span class="w"> </span>--property<span class="o">=</span>Environment
+docker<span class="w"> </span>info<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>-i<span class="w"> </span>proxy
+git<span class="w"> </span>config<span class="w"> </span>--get-regexp<span class="w"> </span><span class="s1">'http.*proxy'</span>
+apt-config<span class="w"> </span>dump<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>-i<span class="w"> </span>proxy
+
+curl<span class="w"> </span>-v<span class="w"> </span>https://example.com<span class="w"> </span><span class="m">2</span>&gt;<span class="p">&amp;</span><span class="m">1</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>-iE<span class="w"> </span><span class="s2">"proxy|CONNECT"</span><span class="w">   </span><span class="c1"># «Uses proxy env variable ...» — через что пошёл</span>
+curl<span class="w"> </span>-v<span class="w"> </span>--noproxy<span class="w"> </span><span class="s1">'*'</span><span class="w"> </span>https://example.com<span class="w">                       </span><span class="c1"># тот же запрос мимо прокси — сравнить</span>
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Симптом</th>
+<th>Причина</th>
+<th>Решение</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>407 Proxy Authentication Required</code></td>
+<td>прокси требует логин</td>
+<td><code>user:pass@</code> в URL прокси (спецсимволы URL-кодировать) или <code>-U</code></td>
+</tr>
+<tr>
+<td><code>403 Forbidden</code> / <code>Access Denied</code> от прокси</td>
+<td>домен или порт не разрешён ACL прокси</td>
+<td>запросить доступ; посмотреть access.log прокси</td>
+</tr>
+<tr>
+<td><code>curl: (60)</code>, <code>x509: certificate signed by unknown authority</code></td>
+<td>TLS-inspection, корпоративный CA не установлен</td>
+<td>установить CA (таблица выше), <strong>не</strong> <code>-k</code></td>
+</tr>
+<tr>
+<td><code>curl</code> работает, а <code>sudo apt update</code> висит</td>
+<td><code>sudo</code> сбросил переменные окружения</td>
+<td><code>sudo -E</code>, <code>env_keep</code> в sudoers или <code>/etc/apt/apt.conf.d/95proxy</code></td>
+</tr>
+<tr>
+<td>В shell <code>curl</code> работает, а <code>docker pull</code> — нет</td>
+<td>dockerd не видит переменные shell</td>
+<td>systemd drop-in / <code>daemon.json</code> → <code>docker info</code></td>
+</tr>
+<tr>
+<td><code>docker pull</code> работает, а <code>apt-get</code> в <code>docker build</code> — нет</td>
+<td>прокси не передан в сборку</td>
+<td><code>~/.docker/config.json</code> или <code>--build-arg</code></td>
+</tr>
+<tr>
+<td>Внутренние сервисы стали недоступны после включения прокси</td>
+<td>они не в <code>no_proxy</code> → запросы ушли наружу</td>
+<td>дописать домены и подсети в <code>no_proxy</code>/<code>NO_PROXY</code></td>
+</tr>
+<tr>
+<td>Под не может достучаться до другого сервиса кластера</td>
+<td><code>.svc</code>, <code>.cluster.local</code>, CIDR сервисов/подов не в <code>NO_PROXY</code></td>
+<td>дописать</td>
+</tr>
+<tr>
+<td>cloud-init / агенты облака не работают</td>
+<td><code>169.254.169.254</code> идёт в прокси</td>
+<td>добавить в <code>no_proxy</code></td>
+</tr>
+<tr>
+<td>В <code>no_proxy</code> есть <code>10.0.0.0/8</code>, но wget всё равно идёт в прокси</td>
+<td>wget не понимает CIDR</td>
+<td>перечислить адреса, или wget <code>--no-proxy</code></td>
+</tr>
+<tr>
+<td><code>HTTP_PROXY</code> задан, а curl идёт напрямую</td>
+<td>curl читает только строчную <code>http_proxy</code></td>
+<td>задавать обе формы</td>
+</tr>
+<tr>
+<td>git clone по SSH висит</td>
+<td>SSH не использует <code>http_proxy</code>, прокси пускает только 443</td>
+<td><code>ProxyCommand</code> в <code>~/.ssh/config</code>, <code>ssh.github.com:443</code></td>
+</tr>
+<tr>
+<td>Внутренние имена не резолвятся через SOCKS</td>
+<td>DNS выполняется локально</td>
+<td><code>socks5h://</code> вместо <code>socks5://</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="_13">Частые ошибки</h2>
+<table>
+<thead>
+<tr>
+<th>Ошибка</th>
+<th>Последствие</th>
+<th>Как правильно</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ENV HTTP_PROXY=...</code> в Dockerfile</td>
+<td>прокси «запечён» в образ, ломается в других окружениях, может утечь пароль</td>
+<td><code>--build-arg</code> / <code>config.json</code></td>
+</tr>
+<tr>
+<td>Пустой или неполный <code>no_proxy</code></td>
+<td>весь внутренний трафик идёт через прокси: медленно, 403, утечка внутренних имён в логи прокси</td>
+<td>localhost, внутренние домены, подсети, <code>.svc</code>, metadata</td>
+</tr>
+<tr>
+<td><code>-k</code>, <code>verify=False</code>, <code>--trusted-host</code> из-за TLS-inspection</td>
+<td>любая подмена сертификата проходит незаметно</td>
+<td>установить корпоративный CA</td>
+</tr>
+<tr>
+<td>Прокси прописан только в <code>/etc/environment</code></td>
+<td>systemd-сервисы (docker, containerd, свои) его не видят</td>
+<td>drop-in с <code>Environment=</code></td>
+</tr>
+<tr>
+<td>Пароль прокси в общих переменных и в CI-логах</td>
+<td>утечка учётки</td>
+<td>отдельные учётки, авторизация по IP, masked-переменные</td>
+</tr>
+<tr>
+<td>Задана только одна форма (<code>HTTP_PROXY</code> или <code>http_proxy</code>)</td>
+<td>часть инструментов идёт напрямую</td>
+<td>обе формы</td>
+</tr>
+</tbody>
+</table>
+<h2 id="best-practices">Best Practices</h2>
+<ul>
+<li><strong>Задавай обе формы переменных</strong> и <strong>всегда — <code>no_proxy</code></strong> с localhost, внутренними доменами, подсетями и <code>169.254.169.254</code>.</li>
+<li><strong>Каждому демону — свой drop-in</strong>: docker, containerd, свои сервисы. Проверяй через <code>systemctl show</code> / <code>docker info</code>.</li>
+<li><strong>В образы прокси не запекай.</strong></li>
+<li><strong>TLS-inspection — через установку CA</strong>, а не отключение проверки.</li>
+<li><strong>В закрытых контурах вместо прокси в интернет — прокси-репозитории</strong> (Nexus, Harbor, apt-cacher-ng): быстрее, воспроизводимо, контроль версий.</li>
+<li><strong>Настройка прокси — через Ansible/cloud-init</strong>, а не руками на каждом сервере.</li>
+<li><strong>Egress — по белому списку</strong> (Squid ACL), с логами, кто куда ходит.</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": [], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>
