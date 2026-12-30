@@ -165,6 +165,20 @@ CMD ["--port", "8000"]
 ```
 > Разница: `docker run image --help` — при ENTRYPOINT это `python app.py --help`, при CMD это перезапишет CMD.
 
+### Docker run. Почему контейнер пытается выполнить имя переменной
+
+Порядок аргументов — `docker run [OPTIONS] IMAGE [COMMAND] [ARG...]`. Представь образ с `CMD ["./check.sh"]` без ENTRYPOINT.
+
+| Команда | Что получит контейнер |
+|---|---|
+| `docker run --rm lab:local MODE=diag` | Попытку запустить программу MODE=diag |
+| `docker run --rm -e MODE=diag lab:local` | Запуск ./check.sh с переменной MODE |
+| `docker run --rm lab:local bash` | Запуск bash вместо команды по умолчанию |
+
+С `ENTRYPOINT ["./check.sh"]` команда `docker run --rm lab:local diag` запустит `./check.sh diag`. Для передачи переменной по имени через `-e MODE` экспортируй её до запуска Docker. В Bash это `export MODE=diag`, в Fish — `set -gx MODE diag`. Используй такие примеры для несекретных настроек.
+
+В образ ставь зависимости той части скрипта, которая выполняется внутри контейнера. Если скрипт вызывает SSH через Expect, нужны клиент SSH и Expect. Утилиты удалённой команды должны быть на целевой машине.
+
 ### VOLUME
 * `VOLUME ["/path"]` - объявляет точку монтирования как **анонимный том** при запуске контейнера.
 

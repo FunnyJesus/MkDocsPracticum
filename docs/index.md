@@ -2,10 +2,22 @@
 
 Это моя личная шпаргалка для учёбы и смены профессии на DevOps-инженера.
 
+[**План Focus**](focus.md) — от Linux к сетям, Bash и контейнерам. Выбери одно занятие по доступному времени.
+
+## Быстрый поиск по вопросу
+
+| Что нужно объяснить | Куда перейти |
+|---|---|
+| Удалил лог, а место занято. Кто держит файл? | [PID, inode, FD и два опыта в Bash](linux-fd.md) |
+| На сервере заканчивается место | [Диагностика Linux](linux-troubleshooting.md) и [инциденты](incidents-practice.md) |
+| Из контейнера не подключается SSH | [Сеть и TCP](networking.md#mac) и [запуск контейнера](docker.md#docker-run) |
+| Мониторинг присылает одно и то же каждую минуту | [Проверки, события и уведомления](monitoring.md#vpn) |
+| Есть пять минут перед собеседованием | [Короткие ответы](interview-mantra.md) и [самопроверка](interview.md) |
+
 ## Разделы
 
 - [**Что такое DevOps**](devops.md) — зачем нужен DevOps, CALMS, жизненный цикл, метрики DORA, роли DevOps/SRE/Platform, карта навыков и порядок изучения
-- [**Собеседование**](interview-mantra.md) — мантра на каждый день: 193 вопроса с короткими ответами; [подробные ответы со ссылками](interview.md)
+- [**Собеседование**](interview-mantra.md) — 201 вопрос с короткими ответами; [подробные ответы со ссылками](interview.md)
 - [**Linux**](linux.md) — основы ОС: дистрибутивы, ядро и загрузка, процессы и сигналы, пользователи и права (umask, SUID, ACL, capabilities), inode и ссылки, пакеты, namespaces и cgroups; [команды](linux-commands.md); [структура каталогов и куда что деплоить](linux-filesystem.md); [systemd: сервисы, таймеры, журнал](systemd.md); [диагностика и производительность](linux-troubleshooting.md), [обработка текста: grep, sed, awk, jq, yq](text-processing.md), [SSH: config, бастион, туннели](ssh.md), [tmux и vim](tmux-vim.md)
 - [**Bash Script**](bash-scripts.md) — написание скриптов: переменные, массивы, операторы `|`, `||`, `&&`, циклы, функции, if-else, case; [первые полезные скрипты](bash-first-scripts.md) — лестница из 10 заданий: от сводки о сервере до сбора диагностики пода для баг-репорта
 - [**Makefile**](makefile.md) — автоматизация команд проекта: цели, зависимости, `.PHONY`, переменные, `make help`, Makefile для Docker/Terraform/Helm
@@ -23,7 +35,7 @@
 - [**SRE и надёжность**](sre.md) — error budget, burn rate, инциденты, on-call, runbook, blameless postmortem; [бэкапы и DR](backup-dr.md); [10 типовых инцидентов](incidents-practice.md)
 - [**Облака**](cloud.md) — IaaS/PaaS/SaaS, IAM, VPC, object storage, managed vs self-hosted, PaaS на практике (Railway); [cloud-init](cloud-init.md) — первичная настройка VM и проверка его работы; [OpenStack](openstack.md) — Horizon UI и CLI: сети, VM, диски, floating IP, Octavia, Terraform
 - [**Безопасность**](security.md) — секреты, сканирование уязвимостей, SSH-хардening, RBAC, NetworkPolicy; [секреты: Vault, External Secrets, Sealed Secrets, SOPS](secrets.md)
-- [**План: 12 недель до уверенного джуна**](study-plan.md) — по неделям: что читать, какие задания делать, как проверить себя; 3 контрольные точки, ~6 часов в неделю
+- [**Архив. План на 12 недель**](study-plan.md) — по неделям: что читать, какие задания делать, как проверить себя; 3 контрольные точки, ~6 часов в неделю
 - [**Памятка: от нуля до работающего сервиса**](start-checklist.md) — с чего начать: 11 слоёв от разведки до уборки, чек-листы и проверка готовности каждого слоя, где искать, если не работает
 - [**Практика**](project-e2e.md) — сквозной проект для портфолио через весь стек; [23 практических задания](practice-tasks.md) — Docker, kind, Helm, Terraform, CI, мониторинг, Bash, Ansible, безопасность, SRE, GitOps (локально и бесплатно, с подсказками и решениями)
 - [**Диплом: Momo Store**](diploma-momo-store.md) — выполнение итогового проекта: Terraform в Yandex Cloud, Managed Kubernetes на прерываемых узлах, Helm, GitLab CI (build → test → release → deploy), R.E.D.-дашборд; [Terraform и облако](diploma-terraform.md), [образы, Helm и кластер](diploma-k8s.md), [CI/CD](diploma-cicd.md), [мониторинг](diploma-monitoring.md), [журнал проблем](diploma-troubleshooting.md), [вопросы для защиты](diploma-defense.md)

@@ -74,14 +74,13 @@ journalctl --disk-usage
 lsof +L1                                  # удалённые, но открытые файлы
 ```
 
-**Быстро освободить:**
+**Выбери действие по результатам диагностики.**
 
-```bash
-journalctl --vacuum-size=500M
-docker system prune -af --filter "until=168h"    # образы/контейнеры старше недели
-find /var/log -name "*.gz" -mtime +7 -delete
-truncate -s 0 /var/log/app/huge.log               # обнулить, а не rm (если файл открыт процессом)
-```
+- Большой удалённый лог виден в `lsof +L1` — найди владельцев и попроси сервис переоткрыть журнал. [Пример с Nginx и проверкой inode](linux-fd.md).
+- Разросся журнал systemd — согласуй глубину хранения перед очисткой архивов.
+- Место занято Docker — посмотри `docker system df -v`. Проверь, какие ресурсы нужны для отката и где хранятся данные.
+
+Повтори `df -h` и `df -i` на том же разделе. Проверь запись новых логов и работу сервиса.
 
 **Предотвратить:** logrotate, лимиты логов Docker (`"log-opts": {"max-size": "100m", "max-file": "3"}`), алерт на **прогноз** заполнения (`predict_linear(node_filesystem_avail_bytes[6h], 24*3600) < 0`), retention в registry.
 

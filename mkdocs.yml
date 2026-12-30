@@ -15,6 +15,7 @@ nav:
   - Linux & Command:
       - linux.md
       - linux-filesystem.md
+      - linux-fd.md
       - linux-commands.md
       - linux-cheatsheet.md
       - systemd.md
@@ -108,6 +109,7 @@ nav:
       - security.md
       - secrets.md
   - Практика:
+      - focus.md
       - start-checklist.md
       - study-plan.md
       - project-e2e.md
