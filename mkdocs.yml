@@ -128,3 +128,7 @@ markdown_extensions:
   - pymdownx.superfences
   - pymdownx.tasklist:
       custom_checkbox: true
+extra_css:
+  - assets/practice.css
+extra_javascript:
+  - assets/practice.js

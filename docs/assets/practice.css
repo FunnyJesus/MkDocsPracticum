@@ -1,0 +1,34 @@
+#practice [hidden], #practice ~ [hidden] {display:none!important}
+#practice {--accent:#087366; font-size:.78rem; line-height:1.55}
+#practice .pickers {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.55rem}
+#practice label,#practice small,#practice #counts {color:var(--md-default-fg-color--light);font-size:.68rem}
+#practice select,#practice button {font:inherit;font-size:.75rem;cursor:pointer;color:var(--md-default-fg-color);background:var(--md-default-bg-color);border:1px solid var(--md-default-fg-color--lighter);border-radius:.4rem;min-height:2.2rem;padding:.36rem .64rem}
+#practice select {width:100%;display:block;margin-top:.15rem;text-overflow:ellipsis}
+#practice .actions {display:flex;flex-wrap:wrap;gap:.38rem;margin:.65rem 0}
+#practice button:hover {border-color:var(--accent)}
+#practice button:focus-visible,#practice select:focus-visible {outline:2px solid var(--md-primary-fg-color);outline-offset:2px}
+#practice button.primary,#practice button[aria-pressed=true] {color:white;background:var(--accent);border-color:var(--accent)}
+#practice #round {margin:.65rem 0;padding:1rem;border:1px solid var(--md-default-fg-color--lightest);border-radius:.65rem;box-shadow:0 4px 16px #163e5510;scroll-margin-top:4rem}
+#practice #round strong {color:var(--accent);font-size:.72rem}
+#practice #round h3 {font-size:1.1rem;line-height:1.35;font-weight:600;margin:.75rem 0}
+#practice progress {display:block;width:100%;height:.3rem;margin:.45rem 0;accent-color:var(--accent)}
+#practice .solution {overflow-wrap:anywhere}
+#practice .solution p {margin:.55rem 0}
+#practice #rows h3 {font-size:.95rem}
+#practice #rows h3 a {font-size:.66rem;margin-left:.25rem}
+#practice details {font-size:.76rem;border-color:var(--accent)}
+#practice summary {background:#0785750a;overflow-wrap:anywhere}
+#practice summary:before {background:var(--accent)}
+@media(max-width:640px){
+  #practice .pickers {grid-template-columns:repeat(2,minmax(0,1fr))}
+  #practice .pickers label:first-child {grid-column:1/-1}
+  #practice select {font-size:16px}
+  #practice #sizes {display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+  #practice #round {padding:.75rem}
+}
+.md-typeset.practice-page h1 {margin-bottom:.4rem;font-size:1.45rem}
+.md-typeset.practice-page > p {margin:.45rem 0 .7rem}
+@media(max-width:640px){
+  #practice #sizes {grid-template-columns:repeat(4,1fr);gap:.22rem}
+  #practice #sizes button {font-size:.64rem;padding:.3rem .12rem}
+}
