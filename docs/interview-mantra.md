@@ -365,6 +365,24 @@ hide:
 ??? question "Типы Service?"
     ClusterIP (внутри кластера), NodePort (порт на каждой ноде), LoadBalancer (внешний балансировщик), ExternalName (DNS-алиас).
 
+??? question "Кто открывает порт в Pod и зачем нужен containerPort?"
+    Сокет открывает приложение. В containerPort описывают порт и при необходимости дают ему имя. Сверю фактический адрес и порт через `ss -lnt` внутри Pod.
+
+??? question "Чем отличаются selector, port и targetPort у Service?"
+    selector выбирает Pod по меткам. Клиент подключается к port сервиса, а трафик доставляется на targetPort выбранного Pod.
+
+??? question "Service принимает на 80, targetPort пропущен, приложение слушает 8000. Что произойдёт?"
+    По умолчанию targetPort равен port. Трафик направится на 80. Если приложение слушает только 8000, нужно явно указать targetPort 8000.
+
+??? question "Может ли Service работать без containerPort?"
+    Да, с числовым targetPort достаточно, чтобы приложение слушало нужный порт на доступном адресе Pod. Для именованного targetPort потребуется соответствующее объявление в Pod.
+
+??? question "Что произойдёт при targetPort http, если имя http объявлено у 8080, а приложение слушает 8000?"
+    Имя разрешится в 8080, независимо от реального сокета. Проверю номер в EndpointSlice и сравню с выводом `ss -lnt` в Pod.
+
+??? question "Почему Pod показывает 1/1 Ready, а Ingress возвращает 502?"
+    HTTP-проба могла пройти на правильном порту напрямую по IP Pod, а прокси обращается к другому порту. Ещё один вариант — readiness не настроена. Сверю upstream в логах, EndpointSlice и сокет процесса.
+
 ??? question "Liveness vs readiness vs startup probe?"
     Readiness определяет готовность получать трафик. При устойчивом отказе liveness kubelet перезапускает контейнер. Пока startup-проба не прошла, проверки readiness и liveness ждут.
 

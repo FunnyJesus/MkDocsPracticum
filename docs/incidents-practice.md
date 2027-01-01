@@ -92,25 +92,49 @@ lsof +L1                                  # удалённые, но откры�
 
 ```bash
 tail -50 /var/log/nginx/error.log
-# connect() failed (111: Connection refused) while connecting to upstream   → бэкенд не слушает
-# upstream prematurely closed connection                                    → бэкенд упал во время ответа
+# connect() failed (111: Connection refused) while connecting to upstream   → проверить адрес, слушающий сокет и активное отклонение
+# upstream prematurely closed connection                                    → соединение закрыто до завершения ответа
 # no live upstreams                                                         → все бэкенды помечены нерабочими
 
 curl -v http://127.0.0.1:8000/health      # бэкенд отвечает с сервера nginx?
 ss -tulpn | grep 8000                      # слушает ли порт, на каком интерфейсе (127.0.0.1 vs 0.0.0.0)
 ```
 
-В Kubernetes:
+### Инцидент в Kubernetes. Pod готов, а Ingress возвращает 502
 
-```bash
-kubectl get endpoints <service> -n <ns>   # пусто? → нет Ready-подов или selector не совпадает с labels
-kubectl get pods -l app=<app> -o wide
-kubectl describe svc <service>            # targetPort совпадает с containerPort?
+В журнале Ingress Controller виден отказ при подключении к upstream. Сопоставь четыре наблюдения.
+
+```text
+Ingress     connect() failed (111: Connection refused) upstream: http://10.244.1.15:8080/
+Pod         backend-abc   1/1   Running   10.244.1.15
+Service     port: 80      targetPort: 8080
+ss -lnt     LISTEN        0.0.0.0:8000
 ```
 
-**Частые причины:** приложение упало; неверный порт в `proxy_pass` / `targetPort`; приложение слушает `127.0.0.1` внутри контейнера вместо `0.0.0.0`; селектор Service не совпадает с метками подов; все поды не прошли readiness.
+**До разбора** назови адрес и порт, к которым обратился прокси. Что изменится, если убрать targetPort? Почему проверка готовности могла пройти?
 
-**Предотвратить:** readiness probe, алерт на 5xx по Ingress, минимум 2 реплики + PodDisruptionBudget.
+??? success "Разбор и исправление"
+    Прокси пытался подключиться к 8080. Процесс слушает 8000 на всех локальных IPv4-адресах, включая 10.244.1.15. Адрес менять не требуется. Если приложение должно работать на 8000, исправь Service на `targetPort: 8000`. Если по контракту нужен 8080, исправь запуск приложения и согласуй пробы. Удаление targetPort даст порт 80.
+
+    1/1 означает готовность единственного контейнера. Проба могла проверять 8000 или вообще отсутствовать. По умолчанию kubelet отправляет HTTP-пробу на IP Pod. Такая проба обходит Service и Ingress.
+
+    В Jaeger ищи последний успешный участок запроса. Если TCP-соединение не установилось, приложение могло не получить запрос. Сверь время и адрес upstream с логами прокси.
+
+**Проверки на стенде.** Подставь свой namespace, имя Service и Pod. Утилита ss должна быть доступна в контейнере.
+
+```bash
+ns=demo
+kubectl -n "$ns" get svc backend -o yaml
+kubectl -n "$ns" get pods -l app=backend -o wide
+kubectl -n "$ns" get endpointslice -l kubernetes.io/service-name=backend -o yaml
+kubectl -n "$ns" exec backend-abc -- ss -lnt
+```
+
+В EndpointSlice сравни `ports[].port`, `endpoints[].addresses` и `conditions.ready` с IP и сокетом приложения. Если подходящих адресов нет, проверь метки, готовность и имя порта. Код ошибки при отсутствии доступных Pod зависит от контроллера, возможен и 503.
+
+**Проверка после исправления.** Из клиентского Pod в том же namespace проверь `curl -i http://backend:80/health`, затем повтори исходный запрос через Ingress. Проверь ожидаемое содержимое ответа и отсутствие новых отказов в журнале.
+
+[Как связаны port, targetPort и containerPort](k8s.md#service-pod)
 
 ---
 
